@@ -107,11 +107,14 @@ let hist=D.copia, aoVivo=false, r={}, enviando=false;
 /* ---------- últimas respostas ---------- */
 const vazia=t=>!t||/^[\s.\-]*(s\s*\/?\s*a|(sem|com|nenhuma)\s+altera\S*|n[aã]o( h[aá])?|ok)?[\s.\-]*$/i.test(t);
 const norm=t=>(t||'').replace(/\s+/g,' ').trim();
+/* texto do compartimento: Alteração no item X: "..."; Alteração no item Y: "..." */
+const marcaTxt=i=>'Alteração no item '+i.n+': "';
+const limpo=t=>norm(t).replace(/["“”]/g,"'").replace(/\s*;\s*/g,', ').replace(/^[,\s]+|[,\s]+$/g,'');
 function nota(l,i){
   const t=l.v[i.s.col]||'';
-  const linha=t.split('\n').find(x=>x.startsWith(i.n+': '));
-  if(linha) return linha.slice(i.n.length+2).trim();
-  if(vazia(t)||i.s.itens.some(o=>t.split('\n').some(x=>x.startsWith(o.n+': ')))) return '';
+  const ini=marcaTxt(i), k=t.indexOf(ini);
+  if(k>=0){const x=t.slice(k+ini.length),f=x.indexOf('"');return (f<0?x:x.slice(0,f)).trim()}
+  if(vazia(t)||i.s.itens.some(o=>t.includes(marcaTxt(o)))) return '';
   return (i.s.itens.filter(o=>l.v[o.col]===COM).length>1?'Nota do compartimento: ':'')+'“'+t.trim()+'”';
 }
 function pintaUltima(i){
@@ -156,8 +159,8 @@ function buscar(){return new Promise((ok,no)=>{
 async function atualizar(){hist=await buscar();aoVivo=true;pintaHist();return hist}
 
 /* ---------- lista ---------- */
-const completo=i=>{const x=r[i.e];return !!x&&(x.a===0||(x.q!=null&&x.q<i.q)||!!norm(x.t))};
-function detalhe(i){const x=r[i.e],p=[];if(x.q!=null&&x.q<i.q)p.push(i.q===1?'faltando':'tem '+x.q+' de '+i.q);if(norm(x.t))p.push(norm(x.t));return p.join('; ')}
+const completo=i=>{const x=r[i.e];return !!x&&(x.a===0||(x.q!=null&&x.q<i.q)||!!limpo(x.t))};
+function detalhe(i){const x=r[i.e],p=[];if(x.q!=null&&x.q<i.q)p.push(i.q===1?'faltando':'tem '+x.q+' de '+i.q);if(limpo(x.t))p.push(limpo(x.t));return p.join(', ')}
 function botao(c,cap,d,rotulo){const b=el('button',c);b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';b.append(cap);b.setAttribute('aria-label',rotulo);return b}
 function montar(){
   D.secoes.forEach((s,k)=>{
@@ -194,7 +197,7 @@ function pintaItem(i){
   i.$det.append(q,l);
   const a=hist[0],ant=a.v[i.col]===COM&&nota(a,i).replace(/^(Nota do compartimento: )?“|”$/g,'');
   if(ant&&!norm(x.t)){const b=el('button','leve','Repetir o texto da última vez');b.type='button';
-    b.onclick=()=>{const m=i.q>1&&ant.match(/^tem (\d+) de \d+(?:; )?/),f=i.q===1&&ant.match(/^faltando(?:; )?/);
+    b.onclick=()=>{const m=i.q>1&&ant.match(/^tem (\d+) de \d+(?:, )?/),f=i.q===1&&ant.match(/^faltando(?:, )?/);
       let t=ant;if(m){x.q=+m[1];t=ant.slice(m[0].length)}else if(f){x.q=0;t=ant.slice(f[0].length)}
       x.t=t;pintaItem(i);mudou()};i.$det.append(b)}
 }
@@ -217,12 +220,15 @@ function corpo(){
   p.set('entry.1373740536_year',a);p.set('entry.1373740536_month',+m);p.set('entry.1373740536_day',+d);
   D.secoes.forEach(s=>{
     s.itens.forEach(i=>p.set('entry.'+i.e,r[i.e].a?COM:SEM));
-    p.set('entry.'+s.e,s.itens.filter(i=>r[i.e].a).map(i=>i.n+': '+detalhe(i)).join('\n')||'Sem alterações');
+    p.set('entry.'+s.e,s.itens.filter(i=>r[i.e].a).map(i=>marcaTxt(i)+detalhe(i)+'"').join('; ')||'Sem alterações');
   });
   p.set('entry.'+D.eDiv,$('diversas').value.trim()||'Sem alterações');
   p.set('fvv','1');p.set('pageHistory',[...Array(D.paginas).keys()].join(','));p.set('submissionTimestamp','-1');
   return p;
 }
+function linkForms(p){const q=new URLSearchParams(p);['fvv','pageHistory','submissionTimestamp'].forEach(k=>q.delete(k));
+  ['_year','_month','_day'].forEach(k=>q.delete('entry.1373740536'+k));q.set('entry.1373740536',$('data').value);q.set('usp','pp_url');
+  return FORM.replace('formResponse','viewform')+'?'+q}
 function diz(t,c){const s=$('status');s.className='aviso '+(c||'');s.replaceChildren(t);}
 function valida(){
   let alvo=null;
@@ -257,7 +263,9 @@ $('enviar').onclick=async()=>{
     diz('O envio saiu, mas ainda não apareceu na planilha. Confira antes de reenviar, para não duplicar. Suas respostas continuam salvas. ','ruim');
     const v=el('button','leve','Conferir de novo');v.type='button';
     v.onclick=async()=>{v.disabled=true;v.textContent='Conferindo…';const n=await confirmar(base,nome,2);if(n)sucesso(n);else{v.disabled=false;v.textContent='Conferir de novo'}};
-    const a=el('a',0,'Abrir planilha');a.href=PLAN+'edit';a.target='_blank';a.rel='noopener';const d=el('p');d.append(v,' ',a);$('status').append(d);
+    const a=el('a',0,'Abrir planilha');a.href=PLAN+'edit';a.target='_blank';a.rel='noopener';const d=el('p');d.append(v,' ',a);
+    const b2=el('p',0,'Se não estiver na planilha, '),f=el('a',0,'abra o Forms original já preenchido');f.href=linkForms(p);f.target='_blank';f.rel='noopener';b2.append(f,' e envie por lá.');
+    $('status').append(d,b2);
   }finally{enviando=false;b.disabled=false;b.textContent='Enviar checklist'}
 };
 function limpa(){r={};$('diversas').value='';$('data').value=hoje();store.set('abt15-rascunho',null);itens.forEach(i=>{i.$.classList.remove('falta');pintaItem(i)});placar();diz('');$('rascunho').replaceChildren()}
