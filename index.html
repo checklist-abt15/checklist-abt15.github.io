@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Checklist ABT-15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceeeb;--card:#fff;--ink:#15191b;--mut:#565f62;--line:#d3d8d4;--red:#a81c1c;--redink:#fff;--ok:#1b6e43;--okink:#fff;--alt:#f2a516;--altink:#231700;--altbg:#fff4da;--alttx:#7a4a00;--btn:#f4f6f3;--bad:#b3201f;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#121516;--card:#1c2123;--ink:#eef1ef;--mut:#a3adaf;--line:#343c3f;--red:#8a1717;--ok:#2f9a62;--okink:#04140b;--altbg:#33270e;--alttx:#ffc75a;--btn:#262d2f;--bad:#ff8a80}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:118px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.35 Barlow,system-ui,sans-serif;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2f7fd6;outline-offset:2px}
+h1,h2,.cond{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700}
+.wrap{max-width:720px;margin:0 auto;padding-left:16px;padding-right:16px}
+header{background:var(--red);color:var(--redink);padding-top:env(safe-area-inset-top)}
+header .wrap{padding-top:18px;padding-bottom:16px}
+h1{font-size:46px;line-height:.95;margin:0}
+header p{margin:8px 0 0;font-size:15px}
+.fita{height:12px;background:repeating-linear-gradient(-45deg,#f5c518 0 14px,#a81c1c 14px 28px)}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.prog{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:6px}
+.prog b{font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.prog span{font-size:14px;color:var(--mut);flex:1;line-height:1.2}
+.prog button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:var(--ink);color:var(--card);font-weight:600;font-size:15px}
+.trilho{height:4px;background:var(--line)}.trilho i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:6px;padding-bottom:8px}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;font-size:14px;padding:8px 10px;border-radius:6px;background:var(--btn);color:var(--ink);text-decoration:none;white-space:nowrap}
+nav a.feito{color:var(--ok)}
+section{margin-top:26px}
+h2{font-size:25px;line-height:1.1;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h2 small{font:500 14px Barlow,sans-serif;color:var(--mut);white-space:nowrap}
+.lista{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.item{padding:10px 10px 10px 14px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item.falta{box-shadow:inset 4px 0 var(--bad)}
+.topo{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.nome{font-weight:600;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+.qtd{font-weight:600;color:var(--mut);white-space:nowrap}
+.sub{font-size:14px;color:var(--mut);margin-top:2px}
+.ult{font-size:14px;color:var(--mut);margin-top:4px;overflow-wrap:anywhere}
+.ult.com{color:var(--alttx);background:var(--altbg);border-radius:6px;padding:5px 8px;font-weight:600}
+.dupla{display:flex;gap:6px}
+.dupla button{width:60px;height:56px;border:1px solid var(--line);border-radius:8px;background:var(--btn);padding:0;font-size:13px;font-weight:600;line-height:1.1}
+.dupla svg{display:block;margin:0 auto 3px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dupla .s[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--okink)}
+.dupla .c[aria-pressed=true]{background:var(--alt);border-color:var(--alt);color:var(--altink)}
+.det{margin-top:10px;display:grid;gap:8px;padding-right:4px}
+.det label,.rot{font-size:14px;font-weight:600}
+.nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.nums button,.leve{min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--btn);font-weight:600}
+.nums button[aria-pressed=true]{background:var(--alt);border-color:var(--alt);color:var(--altink)}
+.leve{font-size:14px;justify-self:start}
+input,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--btn);margin-top:4px;min-height:46px}
+textarea{resize:vertical;display:block}
+.campos{padding:14px;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.campos label{font-size:14px;font-weight:600;min-width:0}.campos .largo{grid-column:1/-1}
+.erro input,.erro textarea{border-color:var(--bad);border-width:2px}
+.enviar{width:100%;min-height:58px;border:0;border-radius:10px;background:var(--red);color:var(--redink);font-size:20px;font-weight:600;margin-top:22px}
+.enviar:disabled{opacity:.6}
+.limpar{display:block;margin:14px auto 0}
+.aviso{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.aviso:empty{display:none}.aviso.ruim{border-color:var(--bad)}.aviso.bom{border-color:var(--ok)}
+.aviso a{color:inherit}
+@media(min-width:620px){.dupla button{width:86px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Checklist ABT-15</h1><p id="ultima"></p><p id="fonte"></p></div></header>
+<div class="fita"></div>
+<div class="bar"><div class="wrap prog"><b class="cond" id="cont"></b><span id="resumo"></span><button type="button" id="prox">Próximo pendente</button></div>
+<div class="trilho"><i id="barra"></i></div><nav class="wrap" id="nav" aria-label="Compartimentos"></nav></div>
+<main class="wrap">
+<div class="aviso" id="rascunho"></div>
+<section><h2>Quem está conferindo</h2><div class="lista campos">
+<label>Nome de guerra<input id="nome" autocomplete="nickname"></label>
+<label>Matrícula<input id="matricula" inputmode="numeric" autocomplete="off"></label>
+<label>E-mail<input id="email" type="email" autocomplete="email"></label>
+<label>Data<input id="data" type="date"></label></div></section>
+<div id="secoes"></div>
+<section><h2>Alterações diversas</h2><div class="lista campos"><label class="largo">O que não se encaixa em nenhum compartimento (opcional)<textarea id="diversas" rows="3"></textarea></label><div class="ult largo" id="ultDiv"></div></div></section>
+<button type="button" class="enviar" id="enviar">Enviar checklist</button>
+<div class="aviso" id="status" role="status" aria-live="polite"></div>
+<button type="button" class="leve limpar" id="limpar">Limpar respostas</button>
+</main>
+<script>
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdOyAPRhsyowR9mreeuGR-L05HiDwJ0lLRDouFgMvD6VDDeHA/formResponse';
+const PLAN='https://docs.google.com/spreadsheets/d/15-PgUNOaVSeL4DQHmSmkjgV6fxtfgUlu6VppgVw1HvE/';
+const D={"secoes":[{"t":"Bolsa de APH","itens":[{"e":1348853244,"col":"F","n":"Ambu com máscara adulto","d":"","q":1},{"e":1765347753,"col":"G","n":"Colar cervical G","d":"","q":1},{"e":915104858,"col":"H","n":"Colar cervical M","d":"","q":1},{"e":1897931518,"col":"I","n":"Colar cervical P","d":"","q":1},{"e":683265716,"col":"J","n":"Colar cervical infantil","d":"","q":1},{"e":555950235,"col":"K","n":"Cânula de Guedel","d":"","q":2},{"e":106892083,"col":"EC","n":"Torniquete","d":"","q":1}],"e":1527615906,"col":"L"},{"t":"Cabine","itens":[{"e":859478124,"col":"M","n":"Manual Abiquim","d":"","q":1},{"e":1893992207,"col":"N","n":"Lanterna tática Streamlight Dualie","d":"","q":3},{"e":1814989208,"col":"O","n":"Carregador da lanterna Streamlight","d":"","q":1},{"e":253624259,"col":"P","n":"Carregador veicular da lanterna Streamlight","d":"","q":1},{"e":1968401161,"col":"Q","n":"Detector de gás","d":"","q":1},{"e":1981666646,"col":"S","n":"HT digital Hytera","d":"ISSI 330233, 330227 e 330203","q":3},{"e":1878712438,"col":"T","n":"Máscara Respihood","d":"","q":5},{"e":2126817736,"col":"W","n":"Cilindro para EPRA MSA 6,8 L","d":"","q":2},{"e":1043242722,"col":"X","n":"Máscara para EPRA","d":"","q":5},{"e":2046306555,"col":"AC","n":"Binóculos LE 2052","d":"","q":1},{"e":788699661,"col":"AD","n":"Par de luvas de borracha para alta tensão","d":"","q":1},{"e":1147931346,"col":"AE","n":"Protetor auricular","d":"","q":3},{"e":2030687269,"col":"AF","n":"Lanterna de LED recarregável","d":"","q":2},{"e":1727337166,"col":"DT","n":"Quebra-vidros veicular","d":"","q":1}],"e":827692370,"col":"AG"},{"t":"Caixa de Ferramentas","itens":[{"e":1433442071,"col":"AH","n":"Chave de boca","d":"","q":8},{"e":369091159,"col":"AI","n":"Martelo para para-brisa","d":"","q":1},{"e":19996384,"col":"AJ","n":"Alicate de corte diagonal 6\"","d":"","q":1},{"e":2117401536,"col":"AK","n":"Alicate universal 8\"","d":"","q":1},{"e":1353020400,"col":"AL","n":"Martelo","d":"","q":1},{"e":840677660,"col":"AM","n":"Ponteira","d":"","q":1},{"e":1417646458,"col":"AN","n":"Chave estria","d":"","q":2},{"e":70835856,"col":"AO","n":"Conjunto de chaves de fenda","d":"","q":7},{"e":593949986,"col":"AP","n":"Chave estrela cabo curto","d":"","q":7}],"e":361136379,"col":"AQ"},{"t":"Compartimento Superior","itens":[{"e":810490536,"col":"AR","n":"Marreta 5 kg","d":"","q":2},{"e":1967222346,"col":"AS","n":"Corta-vergalhão tipo tesoura 750 mm (30\")","d":"","q":1},{"e":1512469920,"col":"AT","n":"Mangote 5\"","d":"","q":2},{"e":476683572,"col":"AU","n":"Ferramenta combinada McLeod","d":"Incêndio florestal","q":1},{"e":703515774,"col":"AV","n":"Gancho Crock fixo 2,6 m","d":"Combate a incêndio, U Siplen","q":1},{"e":1862603817,"col":"AW","n":"Escada prolongável de fibra","d":"","q":1},{"e":370485066,"col":"AX","n":"Rastelo metálico","d":"","q":3},{"e":163020243,"col":"AY","n":"Pá garfo","d":"","q":2},{"e":1299009440,"col":"BA","n":"Machado lenhador","d":"","q":1},{"e":1695435974,"col":"DS","n":"Ventilador hidráulico","d":"","q":1}],"e":332629951,"col":"BC"},{"t":"Lado Direito Central","itens":[{"e":2101238129,"col":"BD","n":"EPRA","d":"Cilindro, cela e rabicho","q":3},{"e":74998752,"col":"BG","n":"Corta-vergalhão tipo tesoura 750 mm (30\")","d":"","q":1},{"e":541272117,"col":"BH","n":"Pé de cabra 600 x 110 x 34","d":"","q":2},{"e":1717558122,"col":"BI","n":"Alavanca de ferro","d":"","q":1},{"e":1463060833,"col":"DN","n":"Chave Hooligan","d":"","q":1},{"e":824402321,"col":"BJ","n":"Lanterna portátil Streamlight para luz de cena","d":"","q":1}],"e":855014710,"col":"BK"},{"t":"Compartimento Direito Dianteiro","itens":[{"e":1664202549,"col":"BL","n":"Cone de sinalização","d":"","q":6},{"e":2039606864,"col":"BO","n":"Exaustor blindado para ventilação","d":"","q":1}],"e":961285627,"col":"BP"},{"t":"Lado Direito Traseiro","itens":[{"e":312177698,"col":"BQ","n":"Mangueira de incêndio 2,5\"","d":"Tipo III, 15 m","q":3},{"e":1488038173,"col":"BR","n":"Mangueira de incêndio 1,5\"","d":"Tipo III, 15 m","q":5},{"e":1492272068,"col":"BS","n":"Redutor 1,5\" - 2,5\" Storz","d":"","q":2},{"e":624455615,"col":"BU","n":"Esguicho pistola 1,5\"","d":"","q":1},{"e":2061823150,"col":"DP","n":"Derivante de 2 saídas","d":"","q":1}],"e":1297770914,"col":"BV"},{"t":"Lado Esquerdo Central","itens":[{"e":1015076978,"col":"BW","n":"Válvula de retenção 4\"","d":"","q":1},{"e":1259617668,"col":"DO","n":"Extintor de pó 6 kg","d":"","q":2}],"e":1972788551,"col":"BX"},{"t":"Lado Esquerdo Dianteiro","itens":[{"e":326209824,"col":"BY","n":"Facão 10\"","d":"","q":1},{"e":1124835557,"col":"BZ","n":"Vassourão piaçava","d":"","q":2},{"e":513825937,"col":"CA","n":"Bolsa de APH","d":"","q":1},{"e":1177159978,"col":"DM","n":"Enxada","d":"","q":3},{"e":1560000139,"col":"CC","n":"EPRA","d":"Cilindro, cela e rabicho","q":1},{"e":1566130987,"col":"CF","n":"Entre linhas 1,5\"","d":"Combate a incêndio","q":1},{"e":204213040,"col":"CG","n":"Chave de hidrante","d":"","q":3},{"e":43626462,"col":"CH","n":"Machado lenhador","d":"","q":1},{"e":1007024583,"col":"CJ","n":"Pá de metal","d":"","q":4},{"e":2037809427,"col":"CK","n":"Protetor de mangueira de ferro","d":"","q":1},{"e":2041490978,"col":"CL","n":"Mochila costal Resgatécnica","d":"","q":2},{"e":1838378826,"col":"CM","n":"Aduchador de metal para mangueira","d":"","q":1},{"e":764536983,"col":"CN","n":"Chave T de hidrante","d":"","q":2},{"e":1654734258,"col":"CO","n":"Líquido gerador de espuma AFFF 20 L","d":"3% - 6% HC-AR, tipo 5","q":2},{"e":1904795184,"col":"CP","n":"Foice","d":"","q":1},{"e":168614231,"col":"CQ","n":"Luva de hidrante","d":"","q":5},{"e":1922239026,"col":"CR","n":"Lançador propulsor de espuma","d":"","q":1},{"e":161570389,"col":"CS","n":"Abafador de chamas","d":"Incêndio florestal","q":2},{"e":59879012,"col":"CT","n":"Machadinha","d":"","q":1},{"e":865017640,"col":"CU","n":"Chave de mangote","d":"","q":2},{"e":1818992541,"col":"CV","n":"Marreta grande","d":"","q":1}],"e":288986762,"col":"CX"},{"t":"Lado Esquerdo Traseiro","itens":[{"e":378984645,"col":"CY","n":"Mangueira de incêndio 2,5\"","d":"Tipo III, 15 m","q":2},{"e":1664216618,"col":"CZ","n":"Mangueira de incêndio 1,5\"","d":"Tipo III, 15 m","q":4},{"e":2103032668,"col":"DA","n":"Chave de mangueira","d":"","q":1},{"e":612935639,"col":"DB","n":"Adaptador 2,5\" rosca interna Storz","d":"","q":1},{"e":1045391528,"col":"DC","n":"Derivante de 2 saídas","d":"","q":1},{"e":719496180,"col":"DD","n":"Esguicho pistola 1,5\"","d":"","q":2},{"e":836948835,"col":"DE","n":"Redutor 1,5\" - 2,5\" Storz","d":"","q":1}],"e":346446111,"col":"DF"},{"t":"Itens de trânsito da VTR","itens":[{"e":113691929,"col":"DG","n":"Extintor de pó ABC","d":"","q":1},{"e":1021515419,"col":"DH","n":"Macaco hidráulico","d":"","q":1},{"e":1835118569,"col":"DI","n":"Chave de rodas","d":"","q":1},{"e":392832918,"col":"DJ","n":"Triângulo sinalizador","d":"","q":1}],"e":1193471842,"col":"DK"},{"t":"Caixa da câmera térmica","itens":[{"e":50509913,"col":"DU","n":"Câmera de imagem térmica","d":"Aparelho de medição e orientação","q":1},{"e":537268784,"col":"DV","n":"Bateria LP-E8 da câmera","d":"","q":2},{"e":1962308978,"col":"DW","n":"Adaptador de tomada","d":"","q":4},{"e":261014662,"col":"DX","n":"Carregador da câmera","d":"","q":1},{"e":1346407532,"col":"DZ","n":"Cabo USB","d":"","q":1},{"e":1020775107,"col":"EA","n":"Mosquetão","d":"","q":1},{"e":2054781858,"col":"EB","n":"Chave para bateria","d":"","q":1}],"e":732465867,"col":"DY"}],"colDiv":"DL","eDiv":1390389007,"paginas":15,"em":"2026-12-21","cab":{"F":"AMBU C/ MASCARA ADULTO 1 UNIDADE","G":"COLAR CERVICAL RESGATE G 1 UNIDADE","H":"COLAR CERVICAL RESGATE M 1 UNIDADE","I":"COLAR CERVICAL RESGATE P 1 UNIDADE","J":"COLAR CERVICAL INFANTIL 1 UNIDADE","K":"CANULA DE GUEDEL 2 UNIDADES","L":"Alterações","M":"MANUAL ABIQUIM 1 UNIDADE","N":"LANTERNA TÁTICA STREAMLIGHT DUALIE 3 UNIDADES","O":"CARREGADOR DA LANTERNA STREAMLIGHT 1 UNIDADE","P":"CARREGADOR VEICULAR DA LANTERNA STREAMLIGHT 1 UNIDADE","Q":"DETECTOR DE GAS 1 UNIDADE","S":"HT DIGITAL HYTRERA (ISSI: 330233, 330227, 330203) - 3 UNIDADES","T":"MASCARA RESPIHOOD 5 UNIDADES","W":"CILINDRO PARA EPRA MSA 6,8L - 2 UNIDADES","X":"MASCARAS PARA EPRA - 5 UNIDADES","AC":"BINOCULOS LE 2052 1 UNIDADE","AD":"PAR DE LUVA DE BORRACHA PARA ALTA TENSÃO 1 UNIDADE","AE":"PROTETOR AURICULAR 3 UNIDADES","AF":"LANTERNA EM LED RECARREGAVEL 2 UNIDADES","AG":"Alterações","AH":"CHAVE DE BOCA 8 UNIDADES","AI":"MARTELO PARA PARABRISA 1 UNIDADE","AJ":"ALICATE DE CORTE DIAGONAL 6'' 1 UNIDADE","AK":"ALICATE UNIVERSAL 8'' 1 UNIDADE","AL":"MARTELO 1 UNIDADE","AM":"PONTEIRA 1 UNIDADE","AN":"CHAVE ESTRIA 2 UNIDADES","AO":"CONJUNTO DE CHAVE DE FENDA 7 UNIDADES","AP":"CHAVE ESTRELA CABO CURTO 7 UNIDADES","AQ":"Alterações","AR":"MARRETA 5KG 2 UNIDADE","AS":"CORTA VERGALHÃO TIPO TESOURA DE 750 MM 30'' 1 UNIDADE","AT":"MANGOTE 5'' 2 UNIDADE","AU":"FERRAMENTA COMBINADA MCLEOD PARA INCENDIO FLORESTAL 1 UNIDADE","AV":"GANCHO CROCK FIXO PARA COMBATE A INCÊNDIO 2,6 - M - U SIPLEN 1 UNIDADE","AW":"ESCADA PROLONGAVEL DE FIBRA 1 UNIDADE","AX":"RASTELO METALICO 3 UNIDADES","AY":"PÁ GARFO 2 UNIDADE","BA":"MACHADO LENHADOR 1 UNIDADE","BC":"Alterações","BD":"EPRA (CILINDRO, CELA, RABICHO) - 3 UNIDADES","BG":"CORTA VERGALHÃO TIPO TESOURA DE 750 MM 30'' 1 UNIDADE","BH":"PE DE CABRA 600 X 110 X 34 2 UNIDADE","BI":"ALAVANCA DE FERRO 1 UNIDADE","BJ":"LANTERNA PORTATIL STREAMLIGHT PARA LUZ DE CENA1 UNIDADE","BK":"Alterações","BL":"CONES DE SINALIZAÇÃO 6 UNIDADES","BO":"EXAUSTOR BLINDADO PARA VENTILAÇÃO 1 UNIDADE","BP":"Alterações","BQ":"MANGUEIRA INCENIDO TIPO III 15M 2,5'' - 3 UNIDADES","BR":"MANGUEIRA INCENIDO TIPO III 15M 1,5'' - 5 UNIDADES","BS":"REDUTOR 1,5'' - 2,5'' STORZ - 2 UNIDADES","BU":"ESGUICHO PISTOLA 1,5\" - 1 UNIDADE","BV":"Alterações","BW":"VÁLVULA DE RETENÇÃO 4'' 1 UNIDADE","BX":"Alterações","BY":"FACÃO 10\" 1 UNIDADE","BZ":"VASSOURÃO PIAÇAVA 2 UNIDADES","CA":"BOLSA DE APH 1 UNIDADES","CC":"EPRA (CILINDRO, CELA, RABICHO) - 1 UNIDADE","CF":"ENTRE LINHAS 1,5 POLEGADAS - COMBATE A INCENDIOS 1 UNIDADE","CG":"CHAVE DE HIDRANTE 3 UNIDADE","CH":"MACHADO LENHADOR 1 UNIDADE","CJ":"PÁ DE METAL 4 UNIDADES","CK":"PROTETOR DE MANGUEIRA DE FERRO 1 UNIDADE","CL":"MOCHILA COSTAL RESGATÉCNICA 2 UNIDADES","CM":"ADUCHADOR DE METAL PARA MANGUEIRA 1 UNIDADE","CN":"CHAVE T - HIDRANTE - COMBATE A INCENDIO 2 UNIDADE","CO":"LÍQUIDO GERADOR DE ESPUMA AFFF 3% - 6% HC-AR - TIPO 5 - 20L 2 UNIDADES","CP":"FOICE 1 UNIDADE","CQ":"LUVA DE HIDRANTE 5 UNIDADES","CR":"LANÇADOR PROPULSOR DE ESPUMA 1 UNIDADE","CS":"ABAFADOR DE CHAMAS PARA INCÊNDIO FLORESTAL 2 UNIDADES","CT":"MACHADINHA 1 UNIDADE","CU":"CHAVE DE MANGOTE 2 UNIDADES","CV":"MARRETA GRANDE 1 UNIDADE","CX":"Alterações","CY":"MANGUEIRA DE INCENDIO TIPO III 15M 2,5'' - 2 UNIDADES","CZ":"MANGUEIRA DE INCENDIO TIPO III 15M 1,5'' 4 UNIDADES","DA":"CHAVE DE MANGUEIRA 1 UNIDADE","DB":"ADAPTADOR 2,5'' ROSCA INTERNA STORZ 1 UNIDADE","DC":"DERIVANTE DE 2 SAIDAS - 1 UNIDADE","DD":"ESGUICHO PISTOLA 1,5\" - COMBATE A INCENDIOS 2 UNIDADES","DE":"REDUTOR 1,5'' - 2,5'' STORZ 1 UNIDADE","DF":"Alterações","DG":"EXTINTOR DE PO ABC 1 UNIDADE","DH":"MACACO HIDRAULICO 1 UNIDADE","DI":"CHAVE DE RODAS 1 UNIDADE","DJ":"TRIANGULO SINALIZADOR 1 UNIDADE","DK":"Alterações","DL":"DESCREVA AS ALTERAÇÕES ENCONTRADAS QUE NÃO SE ENCAIXAM EM NENHUMA SEÇÃO","DM":"ENXADAS 3 UNIDADES","DN":"CHAVE HOOLIGAN - 1 UNIDADE","DO":"EXTINTOR DE PÓ 6 KG 2 UNIDADES","DP":"DERIVANTE DE 2 SAIDAS - 1 UNIDADE","DS":"VENTILADOR HIDRÁULICO 1 UNIDADE","DT":"QUEBRA VIDROS - VEICULAR 1 UNIDADES","DU":"APARELHO DE MEDIÇÃO E ORIENTAÇÃO / CAMERA IMAGEM TERMICA - 1 UNIDADE","DV":"BATERIA LP-E8 CÂMERA - 2 UNIDADES","DW":"ADAPTADORES DE TOMADA - 4 UNIDADES","DX":"CARREGADOR DA CÂMERA - 1 UNIDADE","DY":"Alterações","DZ":"CABO USB - 1 UNIDADE","EA":"MOSQUETÃO - 1 UNIDADE","EB":"CHAVE PARA BATERIA - 1 UNIDADE","EC":"TORNIQUETE 1 UNIDADES"},"copia":[{"ts":"2026-12-19T07:30:59","nome":"","v":{"F":"SEM ALTERAÇÃO","G":"SEM ALTERAÇÃO","H":"SEM ALTERAÇÃO","I":"SEM ALTERAÇÃO","J":"SEM ALTERAÇÃO","K":"SEM ALTERAÇÃO","L":"S/a","M":"SEM ALTERAÇÃO","N":"SEM ALTERAÇÃO","O":"COM ALTERAÇÃO","P":"COM ALTERAÇÃO","Q":"COM ALTERAÇÃO","S":"SEM ALTERAÇÃO","T":"SEM ALTERAÇÃO","W":"SEM ALTERAÇÃO","X":"SEM ALTERAÇÃO","AC":"SEM ALTERAÇÃO","AD":"SEM ALTERAÇÃO","AE":"SEM ALTERAÇÃO","AF":"SEM ALTERAÇÃO","AG":"Não possui carregador de lanterna","AH":"SEM ALTERAÇÃO","AI":"SEM ALTERAÇÃO","AJ":"SEM ALTERAÇÃO","AK":"SEM ALTERAÇÃO","AL":"SEM ALTERAÇÃO","AM":"SEM ALTERAÇÃO","AN":"SEM ALTERAÇÃO","AO":"SEM ALTERAÇÃO","AP":"SEM ALTERAÇÃO","AQ":"S/a","AR":"SEM ALTERAÇÃO","AS":"SEM ALTERAÇÃO","AT":"COM ALTERAÇÃO","AU":"SEM ALTERAÇÃO","AV":"SEM ALTERAÇÃO","AW":"SEM ALTERAÇÃO","AX":"SEM ALTERAÇÃO","AY":"SEM ALTERAÇÃO","BA":"SEM ALTERAÇÃO","BC":"Falta um mangote","BD":"SEM ALTERAÇÃO","BG":"SEM ALTERAÇÃO","BH":"SEM ALTERAÇÃO","BI":"SEM ALTERAÇÃO","BJ":"SEM ALTERAÇÃO","BK":"S/a","BL":"SEM ALTERAÇÃO","BO":"COM ALTERAÇÃO","BP":"Exaustor sem lona esta fora da vtr","BQ":"SEM ALTERAÇÃO","BR":"SEM ALTERAÇÃO","BS":"SEM ALTERAÇÃO","BU":"SEM ALTERAÇÃO","BV":"S/a","BW":"SEM ALTERAÇÃO","BX":"Somente obextintor de co2","BY":"SEM ALTERAÇÃO","BZ":"SEM ALTERAÇÃO","CA":"SEM ALTERAÇÃO","CC":"SEM ALTERAÇÃO","CF":"SEM ALTERAÇÃO","CG":"SEM ALTERAÇÃO","CH":"COM ALTERAÇÃO","CJ":"COM ALTERAÇÃO","CK":"SEM ALTERAÇÃO","CL":"SEM ALTERAÇÃO","CM":"SEM ALTERAÇÃO","CN":"SEM ALTERAÇÃO","CO":"SEM ALTERAÇÃO","CP":"SEM ALTERAÇÃO","CQ":"SEM ALTERAÇÃO","CR":"SEM ALTERAÇÃO","CS":"SEM ALTERAÇÃO","CT":"SEM ALTERAÇÃO","CU":"SEM ALTERAÇÃO","CV":"SEM ALTERAÇÃO","CX":"S/a","CY":"SEM ALTERAÇÃO","CZ":"SEM ALTERAÇÃO","DA":"SEM ALTERAÇÃO","DB":"SEM ALTERAÇÃO","DC":"SEM ALTERAÇÃO","DD":"SEM ALTERAÇÃO","DE":"SEM ALTERAÇÃO","DF":"S/a","DG":"COM ALTERAÇÃO","DH":"SEM ALTERAÇÃO","DI":"SEM ALTERAÇÃO","DJ":"SEM ALTERAÇÃO","DK":"Falta extintor abc","DL":"S/a","DM":"SEM ALTERAÇÃO","DN":"SEM ALTERAÇÃO","DO":"COM ALTERAÇÃO","DP":"SEM ALTERAÇÃO","DS":"SEM ALTERAÇÃO","DT":"SEM ALTERAÇÃO","DU":"SEM ALTERAÇÃO","DV":"SEM ALTERAÇÃO","DW":"SEM ALTERAÇÃO","DX":"SEM ALTERAÇÃO","DY":"S/a","DZ":"SEM ALTERAÇÃO","EA":"SEM ALTERAÇÃO","EB":"SEM ALTERAÇÃO","EC":"SEM ALTERAÇÃO"}},{"ts":"2026-11-30T07:35:13","nome":"","v":{"F":"SEM ALTERAÇÃO","G":"SEM ALTERAÇÃO","H":"SEM ALTERAÇÃO","I":"SEM ALTERAÇÃO","J":"SEM ALTERAÇÃO","K":"COM ALTERAÇÃO","L":"Cânulas não encontradas","M":"SEM ALTERAÇÃO","N":"SEM ALTERAÇÃO","O":"SEM ALTERAÇÃO","P":"SEM ALTERAÇÃO","Q":"SEM ALTERAÇÃO","S":"SEM ALTERAÇÃO","T":"SEM ALTERAÇÃO","W":"SEM ALTERAÇÃO","X":"SEM ALTERAÇÃO","AC":"SEM ALTERAÇÃO","AD":"SEM ALTERAÇÃO","AE":"SEM ALTERAÇÃO","AF":"SEM ALTERAÇÃO","AG":"Sem alterações ","AH":"SEM ALTERAÇÃO","AI":"SEM ALTERAÇÃO","AJ":"SEM ALTERAÇÃO","AK":"SEM ALTERAÇÃO","AL":"SEM ALTERAÇÃO","AM":"SEM ALTERAÇÃO","AN":"SEM ALTERAÇÃO","AO":"SEM ALTERAÇÃO","AP":"SEM ALTERAÇÃO","AQ":"Sem alterações ","AR":"SEM ALTERAÇÃO","AS":"SEM ALTERAÇÃO","AT":"COM ALTERAÇÃO","AU":"COM ALTERAÇÃO","AV":"SEM ALTERAÇÃO","AW":"SEM ALTERAÇÃO","AX":"SEM ALTERAÇÃO","AY":"SEM ALTERAÇÃO","BA":"SEM ALTERAÇÃO","BC":"Com alterações ","BD":"SEM ALTERAÇÃO","BG":"SEM ALTERAÇÃO","BH":"SEM ALTERAÇÃO","BI":"SEM ALTERAÇÃO","BJ":"SEM ALTERAÇÃO","BK":"Sem alterações ","BL":"SEM ALTERAÇÃO","BO":"COM ALTERAÇÃO","BP":"Exaustor baixado","BQ":"SEM ALTERAÇÃO","BR":"SEM ALTERAÇÃO","BS":"SEM ALTERAÇÃO","BU":"SEM ALTERAÇÃO","BV":"Sem alterações ","BW":"SEM ALTERAÇÃO","BX":"Sem alterações ","BY":"SEM ALTERAÇÃO","BZ":"SEM ALTERAÇÃO","CA":"SEM ALTERAÇÃO","CC":"SEM ALTERAÇÃO","CF":"SEM ALTERAÇÃO","CG":"SEM ALTERAÇÃO","CH":"SEM ALTERAÇÃO","CJ":"SEM ALTERAÇÃO","CK":"COM ALTERAÇÃO","CL":"COM ALTERAÇÃO","CM":"SEM ALTERAÇÃO","CN":"SEM ALTERAÇÃO","CO":"SEM ALTERAÇÃO","CP":"SEM ALTERAÇÃO","CQ":"SEM ALTERAÇÃO","CR":"SEM ALTERAÇÃO","CS":"SEM ALTERAÇÃO","CT":"COM ALTERAÇÃO","CU":"SEM ALTERAÇÃO","CV":"SEM ALTERAÇÃO","CX":"Com alterações ","CY":"SEM ALTERAÇÃO","CZ":"SEM ALTERAÇÃO","DA":"SEM ALTERAÇÃO","DB":"SEM ALTERAÇÃO","DC":"COM ALTERAÇÃO","DD":"SEM ALTERAÇÃO","DE":"SEM ALTERAÇÃO","DF":"Com alterações ","DG":"SEM ALTERAÇÃO","DH":"SEM ALTERAÇÃO","DI":"SEM ALTERAÇÃO","DJ":"SEM ALTERAÇÃO","DK":"Sem alterações ","DL":"1 dos galões do LGE já está em uso, bomba costal baixada","DM":"SEM ALTERAÇÃO","DN":"SEM ALTERAÇÃO","DO":"SEM ALTERAÇÃO","DP":"SEM ALTERAÇÃO","DS":"COM ALTERAÇÃO","DT":"SEM ALTERAÇÃO","DU":"SEM ALTERAÇÃO","DV":"SEM ALTERAÇÃO","DW":"SEM ALTERAÇÃO","DX":"SEM ALTERAÇÃO","DY":"Sem alterações ","DZ":"SEM ALTERAÇÃO","EA":"SEM ALTERAÇÃO","EB":"SEM ALTERAÇÃO","EC":"SEM ALTERAÇÃO"}},{"ts":"2026-09-14T16:48:31","nome":"","v":{"F":"SEM ALTERAÇÃO","G":"SEM ALTERAÇÃO","H":"SEM ALTERAÇÃO","I":"SEM ALTERAÇÃO","J":"SEM ALTERAÇÃO","K":"SEM ALTERAÇÃO","L":"Sem alterações ","M":"SEM ALTERAÇÃO","N":"SEM ALTERAÇÃO","O":"SEM ALTERAÇÃO","P":"SEM ALTERAÇÃO","Q":"SEM ALTERAÇÃO","S":"SEM ALTERAÇÃO","T":"SEM ALTERAÇÃO","W":"SEM ALTERAÇÃO","X":"SEM ALTERAÇÃO","AC":"SEM ALTERAÇÃO","AD":"SEM ALTERAÇÃO","AE":"SEM ALTERAÇÃO","AF":"SEM ALTERAÇÃO","AG":"Sem alterações ","AH":"SEM ALTERAÇÃO","AI":"SEM ALTERAÇÃO","AJ":"SEM ALTERAÇÃO","AK":"SEM ALTERAÇÃO","AL":"SEM ALTERAÇÃO","AM":"SEM ALTERAÇÃO","AN":"SEM ALTERAÇÃO","AO":"SEM ALTERAÇÃO","AP":"SEM ALTERAÇÃO","AQ":"Sem alterações ","AR":"SEM ALTERAÇÃO","AS":"SEM ALTERAÇÃO","AT":"SEM ALTERAÇÃO","AU":"SEM ALTERAÇÃO","AV":"SEM ALTERAÇÃO","AW":"SEM ALTERAÇÃO","AX":"SEM ALTERAÇÃO","AY":"SEM ALTERAÇÃO","BA":"SEM ALTERAÇÃO","BC":"Sem alterações ","BD":"SEM ALTERAÇÃO","BG":"SEM ALTERAÇÃO","BH":"SEM ALTERAÇÃO","BI":"SEM ALTERAÇÃO","BJ":"SEM ALTERAÇÃO","BK":"Sem alterações ","BL":"SEM ALTERAÇÃO","BO":"COM ALTERAÇÃO","BP":"Rasgado ","BQ":"SEM ALTERAÇÃO","BR":"SEM ALTERAÇÃO","BS":"SEM ALTERAÇÃO","BU":"SEM ALTERAÇÃO","BV":"Sem alterações ","BW":"SEM ALTERAÇÃO","BX":"Sem alterações ","BY":"SEM ALTERAÇÃO","BZ":"SEM ALTERAÇÃO","CA":"SEM ALTERAÇÃO","CC":"SEM ALTERAÇÃO","CF":"SEM ALTERAÇÃO","CG":"SEM ALTERAÇÃO","CH":"SEM ALTERAÇÃO","CJ":"SEM ALTERAÇÃO","CK":"SEM ALTERAÇÃO","CL":"SEM ALTERAÇÃO","CM":"SEM ALTERAÇÃO","CN":"SEM ALTERAÇÃO","CO":"SEM ALTERAÇÃO","CP":"SEM ALTERAÇÃO","CQ":"SEM ALTERAÇÃO","CR":"SEM ALTERAÇÃO","CS":"SEM ALTERAÇÃO","CT":"SEM ALTERAÇÃO","CU":"SEM ALTERAÇÃO","CV":"SEM ALTERAÇÃO","CX":"Sem alterações ","CY":"SEM ALTERAÇÃO","CZ":"SEM ALTERAÇÃO","DA":"SEM ALTERAÇÃO","DB":"SEM ALTERAÇÃO","DC":"SEM ALTERAÇÃO","DD":"SEM ALTERAÇÃO","DE":"SEM ALTERAÇÃO","DF":"Sem alterações ","DG":"SEM ALTERAÇÃO","DH":"SEM ALTERAÇÃO","DI":"SEM ALTERAÇÃO","DJ":"SEM ALTERAÇÃO","DK":"Sem alterações ","DL":"Sem alterações ","DM":"SEM ALTERAÇÃO","DN":"SEM ALTERAÇÃO","DO":"SEM ALTERAÇÃO","DP":"SEM ALTERAÇÃO","DS":"SEM ALTERAÇÃO","DT":"SEM ALTERAÇÃO","DU":"SEM ALTERAÇÃO","DV":"SEM ALTERAÇÃO","DW":"SEM ALTERAÇÃO","DX":"SEM ALTERAÇÃO","DY":"Sem alterações ","DZ":"SEM ALTERAÇÃO","EA":"SEM ALTERAÇÃO","EB":"SEM ALTERAÇÃO","EC":"SEM ALTERAÇÃO"}},{"ts":"2026-08-27T06:38:47","nome":"","v":{"F":"SEM ALTERAÇÃO","G":"SEM ALTERAÇÃO","H":"SEM ALTERAÇÃO","I":"SEM ALTERAÇÃO","J":"SEM ALTERAÇÃO","K":"SEM ALTERAÇÃO","L":"S/A","M":"SEM ALTERAÇÃO","N":"COM ALTERAÇÃO","O":"SEM ALTERAÇÃO","P":"SEM ALTERAÇÃO","Q":"COM ALTERAÇÃO","S":"COM ALTERAÇÃO","T":"SEM ALTERAÇÃO","W":"SEM ALTERAÇÃO","X":"SEM ALTERAÇÃO","AC":"SEM ALTERAÇÃO","AD":"SEM ALTERAÇÃO","AE":"SEM ALTERAÇÃO","AF":"SEM ALTERAÇÃO","AG":"S/A","AH":"SEM ALTERAÇÃO","AI":"SEM ALTERAÇÃO","AJ":"SEM ALTERAÇÃO","AK":"SEM ALTERAÇÃO","AL":"SEM ALTERAÇÃO","AM":"SEM ALTERAÇÃO","AN":"SEM ALTERAÇÃO","AO":"SEM ALTERAÇÃO","AP":"SEM ALTERAÇÃO","AQ":"S/A","AR":"SEM ALTERAÇÃO","AS":"SEM ALTERAÇÃO","AT":"SEM ALTERAÇÃO","AU":"SEM ALTERAÇÃO","AV":"SEM ALTERAÇÃO","AW":"SEM ALTERAÇÃO","AX":"SEM ALTERAÇÃO","AY":"SEM ALTERAÇÃO","BA":"SEM ALTERAÇÃO","BC":"S/A","BD":"SEM ALTERAÇÃO","BG":"SEM ALTERAÇÃO","BH":"SEM ALTERAÇÃO","BI":"SEM ALTERAÇÃO","BJ":"SEM ALTERAÇÃO","BK":"S/A","BL":"SEM ALTERAÇÃO","BO":"SEM ALTERAÇÃO","BP":"S/A","BQ":"SEM ALTERAÇÃO","BR":"SEM ALTERAÇÃO","BS":"SEM ALTERAÇÃO","BU":"SEM ALTERAÇÃO","BV":"S/A","BW":"SEM ALTERAÇÃO","BX":"S/A","BY":"SEM ALTERAÇÃO","BZ":"SEM ALTERAÇÃO","CA":"SEM ALTERAÇÃO","CC":"SEM ALTERAÇÃO","CF":"SEM ALTERAÇÃO","CG":"SEM ALTERAÇÃO","CH":"SEM ALTERAÇÃO","CJ":"SEM ALTERAÇÃO","CK":"SEM ALTERAÇÃO","CL":"SEM ALTERAÇÃO","CM":"SEM ALTERAÇÃO","CN":"SEM ALTERAÇÃO","CO":"SEM ALTERAÇÃO","CP":"SEM ALTERAÇÃO","CQ":"SEM ALTERAÇÃO","CR":"SEM ALTERAÇÃO","CS":"SEM ALTERAÇÃO","CT":"SEM ALTERAÇÃO","CU":"SEM ALTERAÇÃO","CV":"SEM ALTERAÇÃO","CX":"S/A","CY":"SEM ALTERAÇÃO","CZ":"SEM ALTERAÇÃO","DA":"SEM ALTERAÇÃO","DB":"SEM ALTERAÇÃO","DC":"SEM ALTERAÇÃO","DD":"SEM ALTERAÇÃO","DE":"SEM ALTERAÇÃO","DF":"S/A","DG":"COM ALTERAÇÃO","DH":"SEM ALTERAÇÃO","DI":"SEM ALTERAÇÃO","DJ":"SEM ALTERAÇÃO","DK":"S/A","DL":"S/A","DM":"SEM ALTERAÇÃO","DN":"SEM ALTERAÇÃO","DO":"SEM ALTERAÇÃO","DP":"SEM ALTERAÇÃO","DS":"SEM ALTERAÇÃO","DT":"SEM ALTERAÇÃO","DU":"SEM ALTERAÇÃO","DV":"SEM ALTERAÇÃO","DW":"SEM ALTERAÇÃO","DX":"SEM ALTERAÇÃO","DY":"S/A","DZ":"SEM ALTERAÇÃO","EA":"COM ALTERAÇÃO","EB":"SEM ALTERAÇÃO","EC":"SEM ALTERAÇÃO"}},{"ts":"2026-08-21T18:48:23","nome":"","v":{"F":"SEM ALTERAÇÃO","G":"SEM ALTERAÇÃO","H":"SEM ALTERAÇÃO","I":"SEM ALTERAÇÃO","J":"SEM ALTERAÇÃO","K":"SEM ALTERAÇÃO","L":"Sem alterações ","M":"SEM ALTERAÇÃO","N":"SEM ALTERAÇÃO","O":"SEM ALTERAÇÃO","P":"SEM ALTERAÇÃO","Q":"SEM ALTERAÇÃO","S":"SEM ALTERAÇÃO","T":"SEM ALTERAÇÃO","W":"SEM ALTERAÇÃO","X":"SEM ALTERAÇÃO","AC":"SEM ALTERAÇÃO","AD":"SEM ALTERAÇÃO","AE":"SEM ALTERAÇÃO","AF":"SEM ALTERAÇÃO","AG":"Sem alterações ","AH":"SEM ALTERAÇÃO","AI":"SEM ALTERAÇÃO","AJ":"SEM ALTERAÇÃO","AK":"SEM ALTERAÇÃO","AL":"SEM ALTERAÇÃO","AM":"SEM ALTERAÇÃO","AN":"SEM ALTERAÇÃO","AO":"SEM ALTERAÇÃO","AP":"SEM ALTERAÇÃO","AQ":"Sem alterações ","AR":"SEM ALTERAÇÃO","AS":"SEM ALTERAÇÃO","AT":"SEM ALTERAÇÃO","AU":"SEM ALTERAÇÃO","AV":"SEM ALTERAÇÃO","AW":"SEM ALTERAÇÃO","AX":"SEM ALTERAÇÃO","AY":"SEM ALTERAÇÃO","BA":"SEM ALTERAÇÃO","BC":"Sem alterações ","BD":"SEM ALTERAÇÃO","BG":"SEM ALTERAÇÃO","BH":"SEM ALTERAÇÃO","BI":"SEM ALTERAÇÃO","BJ":"SEM ALTERAÇÃO","BK":"Sem alterações ","BL":"SEM ALTERAÇÃO","BO":"SEM ALTERAÇÃO","BP":"Sem alterações ","BQ":"SEM ALTERAÇÃO","BR":"SEM ALTERAÇÃO","BS":"SEM ALTERAÇÃO","BU":"SEM ALTERAÇÃO","BV":"Sem alterações ","BW":"SEM ALTERAÇÃO","BX":"Sem alterações ","BY":"SEM ALTERAÇÃO","BZ":"SEM ALTERAÇÃO","CA":"SEM ALTERAÇÃO","CC":"SEM ALTERAÇÃO","CF":"SEM ALTERAÇÃO","CG":"SEM ALTERAÇÃO","CH":"SEM ALTERAÇÃO","CJ":"SEM ALTERAÇÃO","CK":"SEM ALTERAÇÃO","CL":"SEM ALTERAÇÃO","CM":"SEM ALTERAÇÃO","CN":"SEM ALTERAÇÃO","CO":"SEM ALTERAÇÃO","CP":"SEM ALTERAÇÃO","CQ":"SEM ALTERAÇÃO","CR":"SEM ALTERAÇÃO","CS":"SEM ALTERAÇÃO","CT":"SEM ALTERAÇÃO","CU":"SEM ALTERAÇÃO","CV":"SEM ALTERAÇÃO","CX":"Sem alterações ","CY":"SEM ALTERAÇÃO","CZ":"SEM ALTERAÇÃO","DA":"SEM ALTERAÇÃO","DB":"SEM ALTERAÇÃO","DC":"SEM ALTERAÇÃO","DD":"SEM ALTERAÇÃO","DE":"SEM ALTERAÇÃO","DF":"Sem alterações ","DG":"SEM ALTERAÇÃO","DH":"SEM ALTERAÇÃO","DI":"SEM ALTERAÇÃO","DJ":"SEM ALTERAÇÃO","DK":"Sem alterações ","DL":"Sem alterações ","DM":"SEM ALTERAÇÃO","DN":"SEM ALTERAÇÃO","DO":"SEM ALTERAÇÃO","DP":"SEM ALTERAÇÃO","DS":"SEM ALTERAÇÃO","DT":"SEM ALTERAÇÃO","DU":"SEM ALTERAÇÃO","DV":"SEM ALTERAÇÃO","DW":"SEM ALTERAÇÃO","DX":"SEM ALTERAÇÃO","DY":"Sem alterações ","DZ":"SEM ALTERAÇÃO","EA":"SEM ALTERAÇÃO","EB":"SEM ALTERAÇÃO","EC":"SEM ALTERAÇÃO"}}]};
+const $=id=>document.getElementById(id), SEM='SEM ALTERAÇÃO', COM='COM ALTERAÇÃO';
+const itens=D.secoes.flatMap(s=>s.itens.map(i=>Object.assign(i,{s})));
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const hoje=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const br=iso=>iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4);
+let hist=D.copia, aoVivo=false, r={}, enviando=false;
+
+/* ---------- últimas respostas ---------- */
+const vazia=t=>!t||/^[\s.\-]*(s\s*\/?\s*a|(sem|com|nenhuma)\s+altera\S*|n[aã]o( h[aá])?|ok)?[\s.\-]*$/i.test(t);
+const norm=t=>(t||'').replace(/\s+/g,' ').trim();
+function nota(l,i){
+  const t=l.v[i.s.col]||'';
+  const linha=t.split('\n').find(x=>x.startsWith(i.n+': '));
+  if(linha) return linha.slice(i.n.length+2).trim();
+  if(vazia(t)||i.s.itens.some(o=>t.split('\n').some(x=>x.startsWith(o.n+': ')))) return '';
+  return (i.s.itens.filter(o=>l.v[o.col]===COM).length>1?'Nota do compartimento: ':'')+'“'+t.trim()+'”';
+}
+function pintaUltima(i){
+  const [a,...antes]=hist, box=i.$ult; box.replaceChildren();
+  const v=a&&a.v[i.col];
+  if(!v){box.append(el('div','ult','Última vez: sem registro'));return}
+  if(v===COM) box.append(el('div','ult com','Última vez: com alteração. '+(nota(a,i)||'Sem detalhe registrado')));
+  else{
+    box.append(el('div','ult','Última vez: sem alteração'));
+    const p=antes.find(l=>l.v[i.col]===COM);
+    if(p) box.append(el('div','ult','Em '+br(p.ts)+': com alteração. '+(nota(p,i)||'Sem detalhe registrado')));
+  }
+}
+function pintaHist(){
+  const a=hist[0], n=itens.filter(i=>a.v[i.col]===COM).length;
+  $('ultima').textContent='Última conferência: '+br(a.ts)+' às '+a.ts.slice(11,16)+(norm(a.nome)?', por '+norm(a.nome):'')+'. '+(n===1?'1 item com alteração.':n+' itens com alteração.');
+  $('fonte').textContent=aoVivo?'':'Mostrando a cópia salva em '+br(D.em)+'. Pode haver conferência mais nova na planilha.';
+  $('fonte').hidden=aoVivo;
+  const d=a.v[D.colDiv]; $('ultDiv').textContent='Última vez: '+(vazia(d)?'sem alterações':d.trim());
+  itens.forEach(pintaUltima);
+}
+let seq=0;
+function buscar(){return new Promise((ok,no)=>{
+  const cb='_abt'+(++seq), s=el('script');
+  const fim=()=>{clearTimeout(t);s.remove();window[cb]=()=>{}};
+  const t=setTimeout(()=>{fim();no(new Error('tempo'))},12000);
+  window[cb]=j=>{fim();try{
+    if(j.status!=='ok') throw new Error('planilha');
+    const cs=j.table.cols, rows=j.table.rows.map(l=>{
+      const g=k=>{const c=l.c[k];return c?(c.f??c.v??''):''};
+      const m=String(g(0)).match(/(\d\d)\/(\d\d)\/(\d{4}) (\d\d:\d\d:\d\d)/);
+      if(!m) throw new Error('data');
+      const v={}; cs.forEach((c,k)=>{if(k>1&&norm(c.label)===D.cab[c.id])v[c.id]=String(g(k))});
+      return {ts:m[3]+'-'+m[2]+'-'+m[1]+'T'+m[4],nome:String(g(1)),v};
+    });
+    if(!rows.length) throw new Error('vazia');
+    ok(rows)}catch(e){no(e)}};
+  s.onerror=()=>{fim();no(new Error('rede'))};
+  s.src=PLAN+'gviz/tq?gid=325589659&headers=1&tqx=responseHandler:'+cb+';reqId:'+Date.now()+'&tq='+encodeURIComponent('select A,C,'+Object.keys(D.cab).map(c=>'`'+c+'`').join(',')+' where A is not null order by A desc limit 5');
+  document.head.append(s);
+})}
+async function atualizar(){hist=await buscar();aoVivo=true;pintaHist();return hist}
+
+/* ---------- lista ---------- */
+const completo=i=>{const x=r[i.e];return !!x&&(x.a===0||(x.q!=null&&x.q<i.q)||!!norm(x.t))};
+function detalhe(i){const x=r[i.e],p=[];if(x.q!=null&&x.q<i.q)p.push(i.q===1?'faltando':'tem '+x.q+' de '+i.q);if(norm(x.t))p.push(norm(x.t));return p.join('; ')}
+function botao(c,cap,d,rotulo){const b=el('button',c);b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';b.append(cap);b.setAttribute('aria-label',rotulo);return b}
+function montar(){
+  D.secoes.forEach((s,k)=>{
+    const sec=el('section');sec.id='s'+k;const h=el('h2',0,s.t);s.$c=el('small');h.append(s.$c);
+    const li=el('div','lista');sec.append(h,li);
+    s.itens.forEach(i=>{
+      const d=i.$=el('div','item'),t=el('div','topo'),esq=el('div'),n=el('div','nome',i.n+' ');
+      n.append(el('span','qtd','× '+i.q));esq.append(n);if(i.d)esq.append(el('div','sub',i.d));
+      const dup=el('div','dupla');
+      i.$s=botao('s','Sem alt.','M4 13l5 5L20 6',i.n+': sem alteração');
+      i.$c=botao('c','Com alt.','M12 4v10M12 20v.01',i.n+': com alteração');
+      i.$s.onclick=()=>marca(i,0);i.$c.onclick=()=>marca(i,1);dup.append(i.$s,i.$c);
+      t.append(esq,dup);i.$ult=el('div');i.$det=el('div','det');d.append(t,i.$ult,i.$det);li.append(d);
+    });
+    $('secoes').append(sec);
+    s.$n=el('a',0,s.t);s.$n.href='#s'+k;$('nav').append(s.$n);
+  });
+}
+function marca(i,a){
+  const x=r[i.e]||{};x.a=a;r[i.e]=x;i.$.classList.remove('falta');pintaItem(i);placar();salvar();
+}
+function pintaItem(i){
+  const x=r[i.e];i.$s.setAttribute('aria-pressed',!!x&&x.a===0);i.$c.setAttribute('aria-pressed',!!x&&x.a===1);
+  i.$det.replaceChildren();i.$det.hidden=!(x&&x.a===1);if(i.$det.hidden)return;
+  const mudou=()=>{if(completo(i))i.$.classList.remove('falta');placar();salvar()};
+  const q=el('div'),nums=el('div','nums');
+  if(i.q>1)q.append(el('div','rot','Quantos existem? (previsto: '+i.q+')'));
+  const op=i.q>1?[...Array(i.q+1).keys()]:[0];
+  op.forEach(v=>{const b=el('button',0,i.q>1?v:'Está faltando');b.type='button';b.setAttribute('aria-pressed',x.q===v);
+    if(i.q>1)b.setAttribute('aria-label',v+' de '+i.q);
+    b.onclick=()=>{x.q=x.q===v?null:v;[...nums.children].forEach((c,k)=>c.setAttribute('aria-pressed',x.q===op[k]));mudou()};nums.append(b)});
+  q.append(nums);
+  const l=el('label',0,'Quais danos?'),ta=el('textarea');ta.rows=2;ta.value=x.t||'';ta.oninput=()=>{x.t=ta.value;mudou()};l.append(ta);
+  i.$det.append(q,l);
+  const a=hist[0],ant=a.v[i.col]===COM&&nota(a,i).replace(/^(Nota do compartimento: )?“|”$/g,'');
+  if(ant&&!norm(x.t)){const b=el('button','leve','Repetir o texto da última vez');b.type='button';
+    b.onclick=()=>{const m=i.q>1&&ant.match(/^tem (\d+) de \d+(?:; )?/),f=i.q===1&&ant.match(/^faltando(?:; )?/);
+      let t=ant;if(m){x.q=+m[1];t=ant.slice(m[0].length)}else if(f){x.q=0;t=ant.slice(f[0].length)}
+      x.t=t;pintaItem(i);mudou()};i.$det.append(b)}
+}
+function placar(){
+  const f=itens.filter(completo).length,a=itens.filter(i=>r[i.e]&&r[i.e].a===1).length;
+  $('cont').textContent=f+'/'+itens.length;$('resumo').textContent=a+' com alteração';
+  $('barra').style.width=100*f/itens.length+'%';$('prox').disabled=f===itens.length;$('prox').textContent=f===itens.length?'Tudo conferido':'Próximo pendente';
+  D.secoes.forEach(s=>{const n=s.itens.filter(completo).length,ok=n===s.itens.length;s.$c.textContent=n+' de '+s.itens.length;s.$n.className=ok?'feito':'';s.$n.textContent=(ok?'✓ ':'')+s.t});
+}
+function salvar(){store.set('abt15-rascunho',{r,data:$('data').value,div:$('diversas').value,em:Date.now()})}
+function ir(n){n.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+$('prox').onclick=()=>{const i=itens.find(i=>!completo(i));if(i){if(r[i.e])i.$.classList.add('falta');ir(i.$)}};
+
+/* ---------- envio (mesmo formulário do Google) ---------- */
+const ids=['nome','matricula','email','data'];
+function corpo(){
+  const p=new URLSearchParams(),[a,m,d]=$('data').value.split('-');
+  p.set('emailAddress',$('email').value.trim());
+  p.set('entry.1955120710',$('nome').value.trim());p.set('entry.1800519426',$('matricula').value.trim());
+  p.set('entry.1373740536_year',a);p.set('entry.1373740536_month',+m);p.set('entry.1373740536_day',+d);
+  D.secoes.forEach(s=>{
+    s.itens.forEach(i=>p.set('entry.'+i.e,r[i.e].a?COM:SEM));
+    p.set('entry.'+s.e,s.itens.filter(i=>r[i.e].a).map(i=>i.n+': '+detalhe(i)).join('\n')||'Sem alterações');
+  });
+  p.set('entry.'+D.eDiv,$('diversas').value.trim()||'Sem alterações');
+  p.set('fvv','1');p.set('pageHistory',[...Array(D.paginas).keys()].join(','));p.set('submissionTimestamp','-1');
+  return p;
+}
+function diz(t,c){const s=$('status');s.className='aviso '+(c||'');s.replaceChildren(t);}
+function valida(){
+  let alvo=null;
+  ids.forEach(k=>{const n=$(k),ruim=!n.value.trim()||!n.checkValidity();n.parentNode.classList.toggle('erro',ruim);if(ruim&&!alvo)alvo=n});
+  const f=itens.filter(i=>!completo(i));itens.forEach(i=>i.$.classList.toggle('falta',f.includes(i)));
+  if(!alvo&&!f.length)return true;
+  const semDet=f.filter(i=>r[i.e]).length,sem=f.length-semDet,p=[];
+  if(alvo)p.push('preencha nome, matrícula, e-mail e data');
+  if(sem)p.push('responda '+sem+(sem===1?' item':' itens'));
+  if(semDet)p.push('informe a quantidade ou o dano em '+semDet+(semDet===1?' item':' itens')+' com alteração');
+  diz('Antes de enviar: '+p.join('; ')+'.','ruim');ir(alvo||f[0].$);return false;
+}
+const espera=ms=>new Promise(o=>setTimeout(o,ms));
+async function confirmar(base,nome,vezes){
+  for(let k=0;k<vezes;k++){await espera(2500);
+    try{const h=await buscar(),n=h.find(l=>l.ts>base&&norm(l.nome)===norm(nome));if(n){hist=h;aoVivo=true;return n}}catch(e){}}
+  return null;
+}
+function sucesso(n){r={};$('diversas').value='';store.set('abt15-rascunho',null);itens.forEach(pintaItem);pintaHist();placar();
+  diz('Checklist registrado na planilha em '+br(n.ts)+' às '+n.ts.slice(11,16)+'.','bom')}
+$('enviar').onclick=async()=>{
+  if(enviando||!valida())return;
+  enviando=true;const b=$('enviar');b.disabled=true;b.textContent='Enviando…';diz('Enviando ao formulário e conferindo na planilha…');
+  const nome=$('nome').value,p=corpo();
+  try{
+    try{await atualizar()}catch(e){}
+    const base=hist[0].ts;
+    try{await fetch(FORM,{method:'POST',mode:'no-cors',body:p})}
+    catch(e){diz('Não foi enviado: sem conexão. Suas respostas continuam salvas neste aparelho; tente de novo quando tiver sinal.','ruim');return}
+    const n=await confirmar(base,nome,8);
+    if(n)return sucesso(n);
+    diz('O envio saiu, mas ainda não apareceu na planilha. Confira antes de reenviar, para não duplicar. Suas respostas continuam salvas. ','ruim');
+    const v=el('button','leve','Conferir de novo');v.type='button';
+    v.onclick=async()=>{v.disabled=true;v.textContent='Conferindo…';const n=await confirmar(base,nome,2);if(n)sucesso(n);else{v.disabled=false;v.textContent='Conferir de novo'}};
+    const a=el('a',0,'Abrir planilha');a.href=PLAN+'edit';a.target='_blank';a.rel='noopener';const d=el('p');d.append(v,' ',a);$('status').append(d);
+  }finally{enviando=false;b.disabled=false;b.textContent='Enviar checklist'}
+};
+function limpa(){r={};$('diversas').value='';$('data').value=hoje();store.set('abt15-rascunho',null);itens.forEach(i=>{i.$.classList.remove('falta');pintaItem(i)});placar();diz('');$('rascunho').replaceChildren()}
+$('limpar').onclick=()=>{if(confirm('Apagar todas as respostas deste checklist?')){limpa();scrollTo(0,0)}};
+
+/* ---------- início ---------- */
+montar();
+const eu=store.get('abt15-eu')||{},ras=store.get('abt15-rascunho');
+['nome','matricula','email'].forEach(k=>{$(k).value=eu[k]||''});$('data').value=hoje();
+if(ras&&ras.r&&(Object.keys(ras.r).length||ras.div)){r=ras.r;$('diversas').value=ras.div||'';
+  if(ras.data)$('data').value=ras.data;
+  if(Date.now()-ras.em>12*36e5){const b=el('button','leve','Começar do zero');b.type='button';b.onclick=limpa;const d=new Date(ras.em);
+    $('rascunho').append('Há um checklist não enviado de '+d.toLocaleDateString('pt-BR')+'. ',b)}}
+ids.forEach(k=>$(k).addEventListener('input',()=>{$(k).parentNode.classList.remove('erro');store.set('abt15-eu',{nome:$('nome').value,matricula:$('matricula').value,email:$('email').value});salvar()}));
+$('diversas').oninput=salvar;
+pintaHist();itens.forEach(pintaItem);placar();
+atualizar().then(()=>itens.forEach(i=>{if(!i.$det.contains(document.activeElement))pintaItem(i)})).catch(()=>{});
+</script>
+</body>
+</html>
