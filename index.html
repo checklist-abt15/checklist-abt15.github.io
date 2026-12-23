@@ -28,6 +28,7 @@ header{background:var(--red);color:var(--redink);padding-top:env(safe-area-inset
 header .wrap{padding-top:18px;padding-bottom:16px}
 h1{font-size:46px;line-height:.95;margin:0}
 header p{margin:8px 0 0;font-size:15px}
+.marca{display:flex;align-items:center;justify-content:space-between;gap:12px}.marca img{flex:none;width:96px;height:96px}
 .fita{height:12px;background:repeating-linear-gradient(-45deg,#f5c518 0 14px,#a81c1c 14px 28px)}
 .bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 .prog{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:6px}
@@ -80,7 +81,7 @@ textarea{resize:vertical;display:block}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Checklist ABT-15</h1><p id="ultima"></p><p id="fonte"></p><p id="conferida"></p></div></header>
+<header><div class="wrap"><div class="marca"><h1>Checklist ABT-15</h1><img src="icones/brasao.webp" alt="Brasão Black Helmets" width="96" height="96"></div><p id="ultima"></p><p id="fonte"></p><p id="conferida"></p></div></header>
 <div class="fita"></div>
 <div class="bar"><div class="wrap prog"><b class="cond" id="cont"></b><span id="resumo"></span><button type="button" id="prox">Próximo pendente</button></div>
 <div class="trilho"><i id="barra"></i></div><nav class="wrap" id="nav" aria-label="Compartimentos"></nav></div>
