@@ -367,7 +367,7 @@ function limpa(){r={};$('diversas').value='';$('data').value=hoje();store.set('a
 $('limpar').onclick=()=>{if(confirm('Apagar todas as respostas deste checklist?')){limpa();scrollTo(0,0)}};
 
 /* ---------- pó de serra ---------- */
-const GU={alfa:{l:'α',n:'Alfa',c:'Sgt Ubirajara'},beta:{l:'β',n:'Beta',c:'Sgt Alexandre'},gama:{l:'γ',n:'Gama',c:'Sgt Christian/Sgt Roland'},delta:{l:'δ',n:'Delta',c:'Sgt Edson Souza'}};
+const GU={alfa:{l:'α',n:'Alfa',c:'Sgt Ubirajara'},beta:{l:'ω',n:'Ômega',c:'Sgt Alexandre'},gama:{l:'γ',n:'Gama',c:'Sgt Christian/Sgt Roland'},delta:{l:'δ',n:'Delta',c:'Sgt Edson Souza'}};
 /* escala 24x72: ciclo de 4 dias contado a partir de 23/12/2026, serviço da Gama */
 const CICLO=['gama','delta','alfa','beta'],diaN=iso=>Date.parse(iso+'T00:00:00Z')/864e5;
 const guDia=iso=>CICLO[(((diaN(iso)-diaN('2026-12-23'))%4)+4)%4];
@@ -383,7 +383,7 @@ function lerSerra(){return new Promise((ok,no)=>{
     const v=c=>c&&c.v!=null?String(c.v).trim():'',z=n=>String(n).padStart(2,'0');
     ok(j.table.rows.map(({c})=>{
       const b=v(c[1]),m=b.match(/^Date\((\d+),(\d+),(\d+)/),n=b.match(/^(\d\d?)\/(\d\d?)\/(\d{4})/);
-      return {d:m?m[1]+'-'+z(+m[2]+1)+'-'+z(m[3]):n?n[3]+'-'+z(n[2])+'-'+z(n[1]):'',s:+v(c[2]),g:Object.keys(GU).find(g=>GU[g].n.toLowerCase()===v(c[3]).toLowerCase()),c:v(c[4])};
+      return {d:m?m[1]+'-'+z(+m[2]+1)+'-'+z(m[3]):n?n[3]+'-'+z(n[2])+'-'+z(n[1]):'',s:+v(c[2]),g:Object.keys(GU).find(g=>[g,GU[g].n.toLowerCase()].includes(v(c[3]).toLowerCase())),c:v(c[4])};
     }).filter(x=>x.d&&x.g&&Number.isInteger(x.s)&&x.s>0&&x.s<100))}catch(e){no(e)}};
   s.onerror=()=>{fim();no(new Error('rede'))};
   s.src=SPLAN+'gviz/tq?gid=2048788898&headers=1&tqx=responseHandler:'+cb+';reqId:'+Date.now()+'&tq='+encodeURIComponent('select A,B,C,D,E where A is not null');
