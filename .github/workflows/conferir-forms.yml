@@ -1,7 +1,8 @@
 name: Conferir Forms
 on:
-  schedule: # 3h10, 4h10, 5h10 e 6h10 em Maceió
-    - cron: '10 6,7,8,9 * * *'
+  schedule: # o GitHub às vezes pula horários, por isso são vários (horário UTC; Maceió = UTC-3)
+    - cron: '7,37 4-10 * * *' # 1h07 a 7h37
+    - cron: '17 12,16,20 * * *' # 9h17, 13h17 e 17h17
   workflow_dispatch:
 permissions:
   contents: write

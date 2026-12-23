@@ -66,6 +66,8 @@ h2 small{font:500 14px Barlow,sans-serif;color:var(--mut);white-space:nowrap}
 .leve{font-size:14px;justify-self:start}
 input,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--btn);margin-top:4px;min-height:46px}
 textarea{resize:vertical;display:block}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:46px}
+input::-webkit-date-and-time-value{text-align:left}
 .campos{padding:14px;display:grid;gap:12px;grid-template-columns:1fr 1fr}
 .campos label{font-size:14px;font-weight:600;min-width:0}.campos .largo{grid-column:1/-1}
 .erro input,.erro textarea{border-color:var(--bad);border-width:2px}
