@@ -81,14 +81,40 @@ input::-webkit-date-and-time-value{text-align:left}
 @media(max-width:374px){.campos{grid-template-columns:minmax(0,1fr)}.marca img{width:92px;height:92px}h1{font-size:40px}}
 @media(min-width:620px){.dupla button{width:86px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.abas{background:var(--card);border-bottom:1px solid var(--line)}
+.abas .wrap{display:flex;gap:4px}
+.abas button{flex:1;min-height:52px;border:0;border-bottom:4px solid transparent;border-top:4px solid transparent;background:none;font-weight:600;font-size:17px;color:var(--mut)}
+.abas button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.g{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:10px;font:700 28px/1 Barlow,Georgia,serif}
+.g.alfa{background:#1c5fb8;color:#fff}.g.beta{background:#1b7a4a;color:#fff}.g.gama{background:#f2a516;color:#231700}.g.delta{background:#7440a8;color:#fff}
+.gu{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line)}
+.gu:first-child{border-top:0}
+.gu>div{flex:1;min-width:0}
+.gu .sub{margin-top:1px}
+.gu .n{flex:none;text-align:right;font-size:14px;color:var(--mut)}
+.gu .n b{display:block;font-size:34px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.menos{margin:10px 0 0;font-size:15px;color:var(--mut)}
+.passo{display:grid;grid-template-columns:52px 1fr 52px;gap:6px;margin-top:4px}
+.passo input{margin:0;text-align:center;font-size:20px;font-weight:600;height:52px;-moz-appearance:textfield;appearance:textfield}
+.passo input::-webkit-inner-spin-button{-webkit-appearance:none}
+.passo button{border:1px solid var(--line);border-radius:8px;background:var(--btn);font-size:26px;line-height:1}
+#serra .campos input[type=date]{height:52px}
+.dia{border:1px dashed var(--mut);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:12px;margin-top:4px}
+#serra .enviar{margin-top:0}
+.dica{font-size:14px;color:var(--mut);margin:0}
+#serra .campos label[for]{display:block}#serra .campos>*{align-self:start}
+.passo input{padding:0;min-width:0}
+@media(max-width:520px){#serra .campos{grid-template-columns:minmax(0,1fr)}}
+.some{display:none}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="marca"><h1>Checklist<br><span>ABT-15</span></h1><img src="icones/brasao.webp?2" alt="Brasão Black Helmets" width="124" height="124"></div><p id="ultima"></p><p id="fonte"></p><p id="conferida"></p></div></header>
+<header><div class="wrap"><div class="marca"><h1><span id="tit">Checklist</span><br><span>ABT-15</span></h1><img src="icones/brasao.webp?2" alt="Brasão Black Helmets" width="124" height="124"></div><p id="ultima"></p><p id="fonte"></p><p id="conferida"></p></div></header>
 <div class="fita"></div>
+<div class="abas"><div class="wrap" role="tablist"><button type="button" role="tab" id="abaCheck" aria-controls="check" aria-selected="true">Checklist</button><button type="button" role="tab" id="abaSerra" aria-controls="serra" aria-selected="false">Pó de serra</button></div></div>
 <div class="bar"><div class="wrap prog"><b class="cond" id="cont"></b><span id="resumo"></span><button type="button" id="prox">Próximo pendente</button></div>
 <div class="trilho"><i id="barra"></i></div><nav class="wrap" id="nav" aria-label="Compartimentos"></nav></div>
-<main class="wrap">
+<main class="wrap" id="check" role="tabpanel" aria-labelledby="abaCheck">
 <div class="aviso" id="lista" role="status"></div>
 <div class="aviso" id="rascunho"></div>
 <div class="aviso" id="relato"></div>
@@ -102,6 +128,17 @@ input::-webkit-date-and-time-value{text-align:left}
 <button type="button" class="enviar" id="enviar">Enviar checklist</button>
 <div class="aviso" id="status" role="status" aria-live="polite"></div>
 <button type="button" class="leve limpar" id="limpar">Limpar respostas</button>
+</main>
+<main class="wrap" id="serra" role="tabpanel" aria-labelledby="abaSerra" hidden>
+<section><h2>Coletas por guarnição</h2><div class="lista" id="placarG"></div><p class="menos" id="menos"></p><p class="menos" id="sLeitura" role="status"></p></section>
+<section><h2>Registrar coleta</h2><form class="lista campos" id="fSerra" novalidate>
+<label>Data do serviço<input id="sData" type="date" required></label>
+<div><label for="sSacos">Sacos</label><div class="passo"><button type="button" id="sMenos" aria-label="Um saco a menos">−</button><input id="sSacos" type="number" inputmode="numeric" min="1" max="99" required><button type="button" id="sMais" aria-label="Um saco a mais">+</button></div></div>
+<div class="largo"><div class="rot">Guarnição desse dia</div><div class="dia" id="sGu" aria-live="polite"></div></div>
+<p class="dica largo">Use o dia em que o serviço começou, mesmo que a coleta tenha sido na madrugada seguinte.</p>
+<button class="enviar largo" id="sEnviar">Registrar coleta</button></form>
+<div class="aviso" id="sStatus" role="status" aria-live="polite"></div></section>
+<section><h2>Histórico<small id="sTotal"></small></h2><div class="lista" id="hSerra"></div></section>
 </main>
 <script>
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdOyAPRhsyowR9mreeuGR-L05HiDwJ0lLRDouFgMvD6VDDeHA/formResponse';
@@ -326,6 +363,75 @@ $('enviar').onclick=async()=>{
 };
 function limpa(){r={};$('diversas').value='';$('data').value=hoje();store.set('abt15-rascunho',null);itens.forEach(i=>{i.$.classList.remove('falta');pintaItem(i)});placar();diz('');$('rascunho').replaceChildren()}
 $('limpar').onclick=()=>{if(confirm('Apagar todas as respostas deste checklist?')){limpa();scrollTo(0,0)}};
+
+/* ---------- pó de serra ---------- */
+const GU={alfa:{l:'α',n:'Alfa',c:'Sgt Ubirajara'},beta:{l:'β',n:'Beta',c:'Sgt Alexandre'},gama:{l:'γ',n:'Gama',c:'Sgt Christian'},delta:{l:'δ',n:'Delta',c:'Sgt Edson Souza'}};
+/* escala 24x72: ciclo de 4 dias contado a partir de 23/12/2026, serviço da Gama */
+const CICLO=['gama','delta','alfa','beta'],diaN=iso=>Date.parse(iso+'T00:00:00Z')/864e5;
+const guDia=iso=>CICLO[(((diaN(iso)-diaN('2026-12-23'))%4)+4)%4];
+const pl=(n,s,p)=>n+' '+(n===1?s:p);
+/* registros: Forms próprio, com planilha aberta só para leitura */
+const SFORM='https://docs.google.com/forms/d/e/1FAIpQLSfzdUyIdsTE8O1d67BgTFobMc2icvFq0ZNdkAjjTDvSheJphw/formResponse';
+const SPLAN='https://docs.google.com/spreadsheets/d/1VBEs2q6hpxKUMKGplVjS7Jc74oZQt5SLp77yhIqJKg0/';
+let coletas=store.get('abt15-serra'),sEnviando=false;
+function lerSerra(){return new Promise((ok,no)=>{
+  const cb='_serra'+(++seq),s=el('script'),fim=()=>{clearTimeout(t);s.remove();window[cb]=()=>{}},t=setTimeout(()=>{fim();no(new Error('tempo'))},12000);
+  window[cb]=j=>{fim();try{
+    if(j.status!=='ok')throw new Error('planilha');
+    const v=c=>c&&c.v!=null?String(c.v).trim():'',z=n=>String(n).padStart(2,'0');
+    ok(j.table.rows.map(({c})=>{
+      const b=v(c[1]),m=b.match(/^Date\((\d+),(\d+),(\d+)/),n=b.match(/^(\d\d?)\/(\d\d?)\/(\d{4})/);
+      return {d:m?m[1]+'-'+z(+m[2]+1)+'-'+z(m[3]):n?n[3]+'-'+z(n[2])+'-'+z(n[1]):'',s:+v(c[2]),g:Object.keys(GU).find(g=>GU[g].n.toLowerCase()===v(c[3]).toLowerCase())};
+    }).filter(x=>x.d&&x.g&&Number.isInteger(x.s)&&x.s>0&&x.s<100))}catch(e){no(e)}};
+  s.onerror=()=>{fim();no(new Error('rede'))};
+  s.src=SPLAN+'gviz/tq?gid=2048788898&headers=1&tqx=responseHandler:'+cb+';reqId:'+Date.now()+'&tq='+encodeURIComponent('select A,B,C,D where A is not null');
+  document.head.append(s)})}
+async function atualizaSerra(){
+  try{coletas=await lerSerra();store.set('abt15-serra',coletas);$('sLeitura').textContent=''}
+  catch(e){$('sLeitura').textContent=coletas?'Sem conexão com a planilha. Mostrando a última lista salva neste aparelho.':'Não consegui abrir os registros. Confira o sinal e recarregue a página.'}
+  pintaSerra();if(!sEnviando&&!$('sStatus').classList.contains('bom'))avisaDia()}
+function linhaGu(g,sub){const G=GU[g],s=el('span','g '+g,G.l),d=el('div');s.setAttribute('aria-hidden','true');d.append(el('div','nome',G.n),el('div','sub',sub||G.c));return [s,d]}
+function pintaSerra(){
+  if(!coletas){$('placarG').replaceChildren(el('div','gu',$('sLeitura').textContent?'Contagem indisponível':'Carregando…'));$('hSerra').replaceChildren(el('div','gu','—'));return}
+  const q=Object.keys(GU).map(g=>{const c=coletas.filter(x=>x.g===g);return {g,n:c.length,s:c.reduce((a,x)=>a+x.s,0)}}),min=Math.min(...q.map(x=>x.n));
+  $('placarG').replaceChildren(...q.map(x=>{const li=el('div','gu'),n=el('div','n');n.append(el('b','cond',x.n),x.n===1?'coleta':'coletas');li.append(...linhaGu(x.g,GU[x.g].c+(x.s?', '+pl(x.s,'saco','sacos'):'')),n);return li}));
+  const m=q.filter(x=>x.n===min).map(x=>GU[x.g].n);
+  $('menos').textContent=m.length===4?'Todas as guarnições estão empatadas.':'Com menos coletas: '+(m.length>1?m.slice(0,-1).join(', ')+' e ':'')+m[m.length-1]+'.';
+  const h=[...coletas].sort((a,b)=>b.d.localeCompare(a.d));
+  $('sTotal').textContent=pl(h.length,'coleta','coletas');
+  $('hSerra').replaceChildren(...h.map(x=>{const li=el('div','gu'),[s,d]=linhaGu(x.g,GU[x.g].n+', '+GU[x.g].c),n=el('div','n');d.firstChild.textContent=br(x.d);n.append(el('b','cond',x.s),x.s===1?'saco':'sacos');li.append(s,d,n);return li}));
+}
+function pintaDia(){const v=$('sData').value;$('sGu').replaceChildren(...(v?linhaGu(guDia(v)):['Escolha a data']));$('sData').parentNode.classList.remove('erro');avisaDia()}
+function avisaDia(){const v=$('sData').value,j=v&&coletas?coletas.filter(x=>x.d===v):[];
+  sDiz(j.length?'Já existe registro em '+br(v)+': '+j.map(x=>pl(x.s,'saco','sacos')).join(' e ')+'. Só registre se for outra coleta.':'')}
+function sDiz(t,c){$('sStatus').className='aviso '+(c||'');$('sStatus').textContent=t}
+function soma(k){const i=$('sSacos');i.value=Math.min(99,Math.max(1,(parseInt(i.value)||0)+k));i.closest('.passo').parentNode.classList.remove('erro')}
+$('sMais').onclick=()=>soma(1);$('sMenos').onclick=()=>soma(-1);$('sSacos').oninput=()=>$('sSacos').closest('.passo').parentNode.classList.remove('erro');
+$('sData').onchange=$('sData').oninput=pintaDia;
+$('fSerra').onsubmit=async e=>{e.preventDefault();if(sEnviando)return;
+  const d=$('sData'),s=$('sSacos'),okD=!!d.value&&d.value<=hoje(),okS=s.value!==''&&s.checkValidity();
+  d.parentNode.classList.toggle('erro',!okD);s.closest('.passo').parentNode.classList.toggle('erro',!okS);
+  if(!okD||!okS){sDiz('Antes de registrar: '+[!d.value?'escolha a data':!okD&&'a data não pode ser no futuro',!okS&&'informe de 1 a 99 sacos'].filter(Boolean).join('; ')+'.','ruim');(okD?s:d).focus();return}
+  const n={d:d.value,s:+s.value,g:guDia(d.value)},b=$('sEnviar'),[a,m,dia]=n.d.split('-');
+  const iguais=l=>l.filter(x=>x.d===n.d&&x.s===n.s&&x.g===n.g).length;
+  const pronto=l=>{coletas=l;store.set('abt15-serra',l);$('sLeitura').textContent='';s.value='';pintaSerra();sDiz('Registrado: '+br(n.d)+', '+pl(n.s,'saco','sacos')+', guarnição '+GU[n.g].n+'.','bom')};
+  sEnviando=true;b.disabled=true;b.textContent='Registrando…';sDiz('Enviando e conferindo na planilha…');
+  try{
+    let base;try{base=iguais(await lerSerra())}catch(x){sDiz('Não foi enviado: não consegui abrir os registros. Tente de novo quando tiver sinal.','ruim');return}
+    const p=new URLSearchParams({'entry.1267028414_year':a,'entry.1267028414_month':+m,'entry.1267028414_day':+dia,'entry.95831110':n.s,'entry.1703625046':GU[n.g].n,fvv:'1',pageHistory:'0',submissionTimestamp:'-1'});
+    try{await fetch(SFORM,{method:'POST',mode:'no-cors',body:p})}catch(x){sDiz('Não foi enviado: sem conexão. Tente de novo quando tiver sinal.','ruim');return}
+    const ver=async v=>{for(let k=0;k<v;k++){await espera(2000);try{const l=await lerSerra();if(iguais(l)>base){pronto(l);return true}}catch(x){}}return false};
+    if(await ver(8))return;
+    sDiz('O envio saiu, mas ainda não apareceu na planilha. Confira antes de registrar de novo, para não duplicar. ','ruim');
+    const c=el('button','leve','Conferir de novo');c.type='button';c.onclick=async()=>{c.disabled=true;c.textContent='Conferindo…';if(!await ver(2)){c.disabled=false;c.textContent='Conferir de novo'}};$('sStatus').append(c);
+  }finally{sEnviando=false;b.disabled=false;b.textContent='Registrar coleta'}};
+function aba(k){const s=k==='serra';
+  $('abaSerra').setAttribute('aria-selected',s);$('abaCheck').setAttribute('aria-selected',!s);
+  $('serra').hidden=!s;$('check').hidden=s;document.querySelector('.bar').hidden=s;
+  ['ultima','fonte','conferida'].forEach(i=>$(i).classList.toggle('some',s));$('tit').textContent=s?'Pó de serra':'Checklist'}
+$('abaSerra').onclick=()=>{aba('serra');if(!sEnviando)atualizaSerra();history.replaceState(null,'','#po-de-serra');scrollTo(0,0)};
+$('abaCheck').onclick=()=>{aba('check');history.replaceState(null,'','#');scrollTo(0,0)};
+$('sData').value=$('sData').max=hoje();pintaSerra();pintaDia();atualizaSerra();if(location.hash==='#po-de-serra')aba('serra');
 
 /* ---------- início ---------- */
 (async()=>{
