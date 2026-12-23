@@ -1,0 +1,967 @@
+{
+ "lidoEm": "2026-12-22T22:40:23-03:00",
+ "problema": null,
+ "mudancas": [],
+ "paginas": 15,
+ "eDiv": 1390389007,
+ "colDiv": "DL",
+ "cab": {
+  "F": "AMBU C/ MASCARA ADULTO 1 UNIDADE",
+  "G": "COLAR CERVICAL RESGATE G 1 UNIDADE",
+  "H": "COLAR CERVICAL RESGATE M 1 UNIDADE",
+  "I": "COLAR CERVICAL RESGATE P 1 UNIDADE",
+  "J": "COLAR CERVICAL INFANTIL 1 UNIDADE",
+  "K": "CANULA DE GUEDEL 2 UNIDADES",
+  "L": "Alterações",
+  "M": "MANUAL ABIQUIM 1 UNIDADE",
+  "N": "LANTERNA TÁTICA STREAMLIGHT DUALIE 3 UNIDADES",
+  "O": "CARREGADOR DA LANTERNA STREAMLIGHT 1 UNIDADE",
+  "P": "CARREGADOR VEICULAR DA LANTERNA STREAMLIGHT 1 UNIDADE",
+  "Q": "DETECTOR DE GAS 1 UNIDADE",
+  "S": "HT DIGITAL HYTRERA (ISSI: 330233, 330227, 330203) - 3 UNIDADES",
+  "T": "MASCARA RESPIHOOD 5 UNIDADES",
+  "W": "CILINDRO PARA EPRA MSA 6,8L - 2 UNIDADES",
+  "X": "MASCARAS PARA EPRA - 5 UNIDADES",
+  "AC": "BINOCULOS LE 2052 1 UNIDADE",
+  "AD": "PAR DE LUVA DE BORRACHA PARA ALTA TENSÃO 1 UNIDADE",
+  "AE": "PROTETOR AURICULAR 3 UNIDADES",
+  "AF": "LANTERNA EM LED RECARREGAVEL 2 UNIDADES",
+  "AG": "Alterações",
+  "AH": "CHAVE DE BOCA 8 UNIDADES",
+  "AI": "MARTELO PARA PARABRISA 1 UNIDADE",
+  "AJ": "ALICATE DE CORTE DIAGONAL 6'' 1 UNIDADE",
+  "AK": "ALICATE UNIVERSAL 8'' 1 UNIDADE",
+  "AL": "MARTELO 1 UNIDADE",
+  "AM": "PONTEIRA 1 UNIDADE",
+  "AN": "CHAVE ESTRIA 2 UNIDADES",
+  "AO": "CONJUNTO DE CHAVE DE FENDA 7 UNIDADES",
+  "AP": "CHAVE ESTRELA CABO CURTO 7 UNIDADES",
+  "AQ": "Alterações",
+  "AR": "MARRETA 5KG 2 UNIDADE",
+  "AS": "CORTA VERGALHÃO TIPO TESOURA DE 750 MM 30'' 1 UNIDADE",
+  "AT": "MANGOTE 5'' 2 UNIDADE",
+  "AU": "FERRAMENTA COMBINADA MCLEOD PARA INCENDIO FLORESTAL 1 UNIDADE",
+  "AV": "GANCHO CROCK FIXO PARA COMBATE A INCÊNDIO 2,6 - M - U SIPLEN 1 UNIDADE",
+  "AW": "ESCADA PROLONGAVEL DE FIBRA 1 UNIDADE",
+  "AX": "RASTELO METALICO 3 UNIDADES",
+  "AY": "PÁ GARFO 2 UNIDADE",
+  "BA": "MACHADO LENHADOR 1 UNIDADE",
+  "BC": "Alterações",
+  "BD": "EPRA (CILINDRO, CELA, RABICHO) - 3 UNIDADES",
+  "BG": "CORTA VERGALHÃO TIPO TESOURA DE 750 MM 30'' 1 UNIDADE",
+  "BH": "PE DE CABRA 600 X 110 X 34 2 UNIDADE",
+  "BI": "ALAVANCA DE FERRO 1 UNIDADE",
+  "BJ": "LANTERNA PORTATIL STREAMLIGHT PARA LUZ DE CENA1 UNIDADE",
+  "BK": "Alterações",
+  "BL": "CONES DE SINALIZAÇÃO 6 UNIDADES",
+  "BO": "EXAUSTOR BLINDADO PARA VENTILAÇÃO 1 UNIDADE",
+  "BP": "Alterações",
+  "BQ": "MANGUEIRA INCENIDO TIPO III 15M 2,5'' - 3 UNIDADES",
+  "BR": "MANGUEIRA INCENIDO TIPO III 15M 1,5'' - 5 UNIDADES",
+  "BS": "REDUTOR 1,5'' - 2,5'' STORZ - 2 UNIDADES",
+  "BU": "ESGUICHO PISTOLA 1,5\" - 1 UNIDADE",
+  "BV": "Alterações",
+  "BW": "VÁLVULA DE RETENÇÃO 4'' 1 UNIDADE",
+  "BX": "Alterações",
+  "BY": "FACÃO 10\" 1 UNIDADE",
+  "BZ": "VASSOURÃO PIAÇAVA 2 UNIDADES",
+  "CA": "BOLSA DE APH 1 UNIDADES",
+  "CC": "EPRA (CILINDRO, CELA, RABICHO) - 1 UNIDADE",
+  "CF": "ENTRE LINHAS 1,5 POLEGADAS - COMBATE A INCENDIOS 1 UNIDADE",
+  "CG": "CHAVE DE HIDRANTE 3 UNIDADE",
+  "CH": "MACHADO LENHADOR 1 UNIDADE",
+  "CJ": "PÁ DE METAL 4 UNIDADES",
+  "CK": "PROTETOR DE MANGUEIRA DE FERRO 1 UNIDADE",
+  "CL": "MOCHILA COSTAL RESGATÉCNICA 2 UNIDADES",
+  "CM": "ADUCHADOR DE METAL PARA MANGUEIRA 1 UNIDADE",
+  "CN": "CHAVE T - HIDRANTE - COMBATE A INCENDIO 2 UNIDADE",
+  "CO": "LÍQUIDO GERADOR DE ESPUMA AFFF 3% - 6% HC-AR - TIPO 5 - 20L 2 UNIDADES",
+  "CP": "FOICE 1 UNIDADE",
+  "CQ": "LUVA DE HIDRANTE 5 UNIDADES",
+  "CR": "LANÇADOR PROPULSOR DE ESPUMA 1 UNIDADE",
+  "CS": "ABAFADOR DE CHAMAS PARA INCÊNDIO FLORESTAL 2 UNIDADES",
+  "CT": "MACHADINHA 1 UNIDADE",
+  "CU": "CHAVE DE MANGOTE 2 UNIDADES",
+  "CV": "MARRETA GRANDE 1 UNIDADE",
+  "CX": "Alterações",
+  "CY": "MANGUEIRA DE INCENDIO TIPO III 15M 2,5'' - 2 UNIDADES",
+  "CZ": "MANGUEIRA DE INCENDIO TIPO III 15M 1,5'' 4 UNIDADES",
+  "DA": "CHAVE DE MANGUEIRA 1 UNIDADE",
+  "DB": "ADAPTADOR 2,5'' ROSCA INTERNA STORZ 1 UNIDADE",
+  "DC": "DERIVANTE DE 2 SAIDAS - 1 UNIDADE",
+  "DD": "ESGUICHO PISTOLA 1,5\" - COMBATE A INCENDIOS 2 UNIDADES",
+  "DE": "REDUTOR 1,5'' - 2,5'' STORZ 1 UNIDADE",
+  "DF": "Alterações",
+  "DG": "EXTINTOR DE PO ABC 1 UNIDADE",
+  "DH": "MACACO HIDRAULICO 1 UNIDADE",
+  "DI": "CHAVE DE RODAS 1 UNIDADE",
+  "DJ": "TRIANGULO SINALIZADOR 1 UNIDADE",
+  "DK": "Alterações",
+  "DL": "DESCREVA AS ALTERAÇÕES ENCONTRADAS QUE NÃO SE ENCAIXAM EM NENHUMA SEÇÃO",
+  "DM": "ENXADAS 3 UNIDADES",
+  "DN": "CHAVE HOOLIGAN - 1 UNIDADE",
+  "DO": "EXTINTOR DE PÓ 6 KG 2 UNIDADES",
+  "DP": "DERIVANTE DE 2 SAIDAS - 1 UNIDADE",
+  "DS": "VENTILADOR HIDRÁULICO 1 UNIDADE",
+  "DT": "QUEBRA VIDROS - VEICULAR 1 UNIDADES",
+  "DU": "APARELHO DE MEDIÇÃO E ORIENTAÇÃO / CAMERA IMAGEM TERMICA - 1 UNIDADE",
+  "DV": "BATERIA LP-E8 CÂMERA - 2 UNIDADES",
+  "DW": "ADAPTADORES DE TOMADA - 4 UNIDADES",
+  "DX": "CARREGADOR DA CÂMERA - 1 UNIDADE",
+  "DY": "Alterações",
+  "DZ": "CABO USB - 1 UNIDADE",
+  "EA": "MOSQUETÃO - 1 UNIDADE",
+  "EB": "CHAVE PARA BATERIA - 1 UNIDADE",
+  "EC": "TORNIQUETE 1 UNIDADES"
+ },
+ "secoes": [
+  {
+   "t": "Bolsa de APH",
+   "titulo": "Bolsa de APH",
+   "e": 1527615906,
+   "itens": [
+    {
+     "e": 1348853244,
+     "titulo": "AMBU C/ MASCARA ADULTO 1 UNIDADE",
+     "n": "Ambu com máscara adulto",
+     "d": "",
+     "q": 1,
+     "col": "F"
+    },
+    {
+     "e": 1765347753,
+     "titulo": "COLAR CERVICAL RESGATE G 1 UNIDADE",
+     "n": "Colar cervical G",
+     "d": "",
+     "q": 1,
+     "col": "G"
+    },
+    {
+     "e": 915104858,
+     "titulo": "COLAR CERVICAL RESGATE M 1 UNIDADE",
+     "n": "Colar cervical M",
+     "d": "",
+     "q": 1,
+     "col": "H"
+    },
+    {
+     "e": 1897931518,
+     "titulo": "COLAR CERVICAL RESGATE P 1 UNIDADE",
+     "n": "Colar cervical P",
+     "d": "",
+     "q": 1,
+     "col": "I"
+    },
+    {
+     "e": 683265716,
+     "titulo": "COLAR CERVICAL INFANTIL 1 UNIDADE",
+     "n": "Colar cervical infantil",
+     "d": "",
+     "q": 1,
+     "col": "J"
+    },
+    {
+     "e": 555950235,
+     "titulo": "CANULA DE GUEDEL 2 UNIDADES",
+     "n": "Cânula de Guedel",
+     "d": "",
+     "q": 2,
+     "col": "K"
+    },
+    {
+     "e": 106892083,
+     "titulo": "TORNIQUETE 1 UNIDADES",
+     "n": "Torniquete",
+     "d": "",
+     "q": 1,
+     "col": "EC"
+    }
+   ],
+   "col": "L"
+  },
+  {
+   "t": "Cabine",
+   "titulo": "Cabine",
+   "e": 827692370,
+   "itens": [
+    {
+     "e": 859478124,
+     "titulo": "MANUAL ABIQUIM 1 UNIDADE",
+     "n": "Manual Abiquim",
+     "d": "",
+     "q": 1,
+     "col": "M"
+    },
+    {
+     "e": 1893992207,
+     "titulo": "LANTERNA TÁTICA STREAMLIGHT DUALIE 3 UNIDADES",
+     "n": "Lanterna tática Streamlight Dualie",
+     "d": "",
+     "q": 3,
+     "col": "N"
+    },
+    {
+     "e": 1814989208,
+     "titulo": "CARREGADOR DA LANTERNA STREAMLIGHT 1 UNIDADE",
+     "n": "Carregador da lanterna Streamlight",
+     "d": "",
+     "q": 1,
+     "col": "O"
+    },
+    {
+     "e": 253624259,
+     "titulo": "CARREGADOR VEICULAR DA LANTERNA STREAMLIGHT 1 UNIDADE",
+     "n": "Carregador veicular da lanterna Streamlight",
+     "d": "",
+     "q": 1,
+     "col": "P"
+    },
+    {
+     "e": 1968401161,
+     "titulo": "DETECTOR DE GAS 1 UNIDADE",
+     "n": "Detector de gás",
+     "d": "",
+     "q": 1,
+     "col": "Q"
+    },
+    {
+     "e": 1981666646,
+     "titulo": "HT DIGITAL HYTRERA (ISSI: 330233, 330227, 330203) - 3 UNIDADES",
+     "n": "HT digital Hytera",
+     "d": "ISSI 330233, 330227 e 330203",
+     "q": 3,
+     "col": "S"
+    },
+    {
+     "e": 1878712438,
+     "titulo": "MASCARA RESPIHOOD 5 UNIDADES",
+     "n": "Máscara Respihood",
+     "d": "",
+     "q": 5,
+     "col": "T"
+    },
+    {
+     "e": 2126817736,
+     "titulo": "CILINDRO PARA EPRA MSA 6,8L - 2 UNIDADES",
+     "n": "Cilindro para EPRA MSA 6,8 L",
+     "d": "",
+     "q": 2,
+     "col": "W"
+    },
+    {
+     "e": 1043242722,
+     "titulo": "MASCARAS PARA EPRA - 5 UNIDADES",
+     "n": "Máscara para EPRA",
+     "d": "",
+     "q": 5,
+     "col": "X"
+    },
+    {
+     "e": 2046306555,
+     "titulo": "BINOCULOS LE 2052 1 UNIDADE",
+     "n": "Binóculos LE 2052",
+     "d": "",
+     "q": 1,
+     "col": "AC"
+    },
+    {
+     "e": 788699661,
+     "titulo": "PAR DE LUVA DE BORRACHA PARA ALTA TENSÃO 1 UNIDADE",
+     "n": "Par de luvas de borracha para alta tensão",
+     "d": "",
+     "q": 1,
+     "col": "AD"
+    },
+    {
+     "e": 1147931346,
+     "titulo": "PROTETOR AURICULAR 3 UNIDADES",
+     "n": "Protetor auricular",
+     "d": "",
+     "q": 3,
+     "col": "AE"
+    },
+    {
+     "e": 2030687269,
+     "titulo": "LANTERNA EM LED RECARREGAVEL 2 UNIDADES",
+     "n": "Lanterna de LED recarregável",
+     "d": "",
+     "q": 2,
+     "col": "AF"
+    },
+    {
+     "e": 1727337166,
+     "titulo": "QUEBRA VIDROS - VEICULAR 1 UNIDADES",
+     "n": "Quebra-vidros veicular",
+     "d": "",
+     "q": 1,
+     "col": "DT"
+    }
+   ],
+   "col": "AG"
+  },
+  {
+   "t": "Caixa de Ferramentas",
+   "titulo": "Caixa de Ferramentas",
+   "e": 361136379,
+   "itens": [
+    {
+     "e": 1433442071,
+     "titulo": "CHAVE DE BOCA 8 UNIDADES",
+     "n": "Chave de boca",
+     "d": "",
+     "q": 8,
+     "col": "AH"
+    },
+    {
+     "e": 369091159,
+     "titulo": "MARTELO PARA PARABRISA 1 UNIDADE",
+     "n": "Martelo para para-brisa",
+     "d": "",
+     "q": 1,
+     "col": "AI"
+    },
+    {
+     "e": 19996384,
+     "titulo": "ALICATE DE CORTE DIAGONAL 6'' 1 UNIDADE",
+     "n": "Alicate de corte diagonal 6\"",
+     "d": "",
+     "q": 1,
+     "col": "AJ"
+    },
+    {
+     "e": 2117401536,
+     "titulo": "ALICATE UNIVERSAL 8'' 1 UNIDADE",
+     "n": "Alicate universal 8\"",
+     "d": "",
+     "q": 1,
+     "col": "AK"
+    },
+    {
+     "e": 1353020400,
+     "titulo": "MARTELO 1 UNIDADE",
+     "n": "Martelo",
+     "d": "",
+     "q": 1,
+     "col": "AL"
+    },
+    {
+     "e": 840677660,
+     "titulo": "PONTEIRA 1 UNIDADE",
+     "n": "Ponteira",
+     "d": "",
+     "q": 1,
+     "col": "AM"
+    },
+    {
+     "e": 1417646458,
+     "titulo": "CHAVE ESTRIA 2 UNIDADES",
+     "n": "Chave estria",
+     "d": "",
+     "q": 2,
+     "col": "AN"
+    },
+    {
+     "e": 70835856,
+     "titulo": "CONJUNTO DE CHAVE DE FENDA 7 UNIDADES",
+     "n": "Conjunto de chaves de fenda",
+     "d": "",
+     "q": 7,
+     "col": "AO"
+    },
+    {
+     "e": 593949986,
+     "titulo": "CHAVE ESTRELA CABO CURTO 7 UNIDADES",
+     "n": "Chave estrela cabo curto",
+     "d": "",
+     "q": 7,
+     "col": "AP"
+    }
+   ],
+   "col": "AQ"
+  },
+  {
+   "t": "Compartimento Superior",
+   "titulo": "Compartimento Superior",
+   "e": 332629951,
+   "itens": [
+    {
+     "e": 810490536,
+     "titulo": "MARRETA 5KG 2 UNIDADE",
+     "n": "Marreta 5 kg",
+     "d": "",
+     "q": 2,
+     "col": "AR"
+    },
+    {
+     "e": 1967222346,
+     "titulo": "CORTA VERGALHÃO TIPO TESOURA DE 750 MM 30'' 1 UNIDADE",
+     "n": "Corta-vergalhão tipo tesoura 750 mm (30\")",
+     "d": "",
+     "q": 1,
+     "col": "AS"
+    },
+    {
+     "e": 1512469920,
+     "titulo": "MANGOTE 5'' 2 UNIDADE",
+     "n": "Mangote 5\"",
+     "d": "",
+     "q": 2,
+     "col": "AT"
+    },
+    {
+     "e": 476683572,
+     "titulo": "FERRAMENTA COMBINADA MCLEOD PARA INCENDIO FLORESTAL 1 UNIDADE",
+     "n": "Ferramenta combinada McLeod",
+     "d": "Incêndio florestal",
+     "q": 1,
+     "col": "AU"
+    },
+    {
+     "e": 703515774,
+     "titulo": "GANCHO CROCK FIXO PARA COMBATE A INCÊNDIO 2,6 - M - U SIPLEN 1 UNIDADE",
+     "n": "Gancho Crock fixo 2,6 m",
+     "d": "Combate a incêndio, U Siplen",
+     "q": 1,
+     "col": "AV"
+    },
+    {
+     "e": 1862603817,
+     "titulo": "ESCADA PROLONGAVEL DE FIBRA 1 UNIDADE",
+     "n": "Escada prolongável de fibra",
+     "d": "",
+     "q": 1,
+     "col": "AW"
+    },
+    {
+     "e": 370485066,
+     "titulo": "RASTELO METALICO 3 UNIDADES",
+     "n": "Rastelo metálico",
+     "d": "",
+     "q": 3,
+     "col": "AX"
+    },
+    {
+     "e": 163020243,
+     "titulo": "PÁ GARFO 2 UNIDADE",
+     "n": "Pá garfo",
+     "d": "",
+     "q": 2,
+     "col": "AY"
+    },
+    {
+     "e": 1299009440,
+     "titulo": "MACHADO LENHADOR 1 UNIDADE",
+     "n": "Machado lenhador",
+     "d": "",
+     "q": 1,
+     "col": "BA"
+    },
+    {
+     "e": 1695435974,
+     "titulo": "VENTILADOR HIDRÁULICO 1 UNIDADE",
+     "n": "Ventilador hidráulico",
+     "d": "",
+     "q": 1,
+     "col": "DS"
+    }
+   ],
+   "col": "BC"
+  },
+  {
+   "t": "Lado Direito Central",
+   "titulo": "Lado Direito Central",
+   "e": 855014710,
+   "itens": [
+    {
+     "e": 2101238129,
+     "titulo": "EPRA (CILINDRO, CELA, RABICHO) - 3 UNIDADES",
+     "n": "EPRA",
+     "d": "Cilindro, cela e rabicho",
+     "q": 3,
+     "col": "BD"
+    },
+    {
+     "e": 74998752,
+     "titulo": "CORTA VERGALHÃO TIPO TESOURA DE 750 MM 30'' 1 UNIDADE",
+     "n": "Corta-vergalhão tipo tesoura 750 mm (30\")",
+     "d": "",
+     "q": 1,
+     "col": "BG"
+    },
+    {
+     "e": 541272117,
+     "titulo": "PE DE CABRA 600 X 110 X 34 2 UNIDADE",
+     "n": "Pé de cabra 600 x 110 x 34",
+     "d": "",
+     "q": 2,
+     "col": "BH"
+    },
+    {
+     "e": 1717558122,
+     "titulo": "ALAVANCA DE FERRO 1 UNIDADE",
+     "n": "Alavanca de ferro",
+     "d": "",
+     "q": 1,
+     "col": "BI"
+    },
+    {
+     "e": 1463060833,
+     "titulo": "CHAVE HOOLIGAN - 1 UNIDADE",
+     "n": "Chave Hooligan",
+     "d": "",
+     "q": 1,
+     "col": "DN"
+    },
+    {
+     "e": 824402321,
+     "titulo": "LANTERNA PORTATIL STREAMLIGHT PARA LUZ DE CENA1 UNIDADE",
+     "n": "Lanterna portátil Streamlight para luz de cena",
+     "d": "",
+     "q": 1,
+     "col": "BJ"
+    }
+   ],
+   "col": "BK"
+  },
+  {
+   "t": "Compartimento Direito Dianteiro",
+   "titulo": "Compartimento Direito Dianteiro",
+   "e": 961285627,
+   "itens": [
+    {
+     "e": 1664202549,
+     "titulo": "CONES DE SINALIZAÇÃO 6 UNIDADES",
+     "n": "Cone de sinalização",
+     "d": "",
+     "q": 6,
+     "col": "BL"
+    },
+    {
+     "e": 2039606864,
+     "titulo": "EXAUSTOR BLINDADO PARA VENTILAÇÃO 1 UNIDADE",
+     "n": "Exaustor blindado para ventilação",
+     "d": "",
+     "q": 1,
+     "col": "BO"
+    }
+   ],
+   "col": "BP"
+  },
+  {
+   "t": "Lado Direito Traseiro",
+   "titulo": "Lado Direito Traseiro",
+   "e": 1297770914,
+   "itens": [
+    {
+     "e": 312177698,
+     "titulo": "MANGUEIRA INCENIDO TIPO III 15M 2,5'' - 3 UNIDADES",
+     "n": "Mangueira de incêndio 2,5\"",
+     "d": "Tipo III, 15 m",
+     "q": 3,
+     "col": "BQ"
+    },
+    {
+     "e": 1488038173,
+     "titulo": "MANGUEIRA INCENIDO TIPO III 15M 1,5'' - 5 UNIDADES",
+     "n": "Mangueira de incêndio 1,5\"",
+     "d": "Tipo III, 15 m",
+     "q": 5,
+     "col": "BR"
+    },
+    {
+     "e": 1492272068,
+     "titulo": "REDUTOR 1,5'' - 2,5'' STORZ - 2 UNIDADES",
+     "n": "Redutor 1,5\" - 2,5\" Storz",
+     "d": "",
+     "q": 2,
+     "col": "BS"
+    },
+    {
+     "e": 624455615,
+     "titulo": "ESGUICHO PISTOLA 1,5\" - 1 UNIDADE",
+     "n": "Esguicho pistola 1,5\"",
+     "d": "",
+     "q": 1,
+     "col": "BU"
+    },
+    {
+     "e": 2061823150,
+     "titulo": "DERIVANTE DE 2 SAIDAS - 1 UNIDADE",
+     "n": "Derivante de 2 saídas",
+     "d": "",
+     "q": 1,
+     "col": "DP"
+    }
+   ],
+   "col": "BV"
+  },
+  {
+   "t": "Lado Esquerdo Central",
+   "titulo": "Lado Esquerdo Central",
+   "e": 1972788551,
+   "itens": [
+    {
+     "e": 1015076978,
+     "titulo": "VÁLVULA DE RETENÇÃO 4'' 1 UNIDADE",
+     "n": "Válvula de retenção 4\"",
+     "d": "",
+     "q": 1,
+     "col": "BW"
+    },
+    {
+     "e": 1259617668,
+     "titulo": "EXTINTOR DE PÓ 6 KG 2 UNIDADES",
+     "n": "Extintor de pó 6 kg",
+     "d": "",
+     "q": 2,
+     "col": "DO"
+    }
+   ],
+   "col": "BX"
+  },
+  {
+   "t": "Lado Esquerdo Dianteiro",
+   "titulo": "Lado Esquerdo Dianteiro",
+   "e": 288986762,
+   "itens": [
+    {
+     "e": 326209824,
+     "titulo": "FACÃO 10\" 1 UNIDADE",
+     "n": "Facão 10\"",
+     "d": "",
+     "q": 1,
+     "col": "BY"
+    },
+    {
+     "e": 1124835557,
+     "titulo": "VASSOURÃO PIAÇAVA 2 UNIDADES",
+     "n": "Vassourão piaçava",
+     "d": "",
+     "q": 2,
+     "col": "BZ"
+    },
+    {
+     "e": 513825937,
+     "titulo": "BOLSA DE APH 1 UNIDADES",
+     "n": "Bolsa de APH",
+     "d": "",
+     "q": 1,
+     "col": "CA"
+    },
+    {
+     "e": 1177159978,
+     "titulo": "ENXADAS 3 UNIDADES",
+     "n": "Enxada",
+     "d": "",
+     "q": 3,
+     "col": "DM"
+    },
+    {
+     "e": 1560000139,
+     "titulo": "EPRA (CILINDRO, CELA, RABICHO) - 1 UNIDADE",
+     "n": "EPRA",
+     "d": "Cilindro, cela e rabicho",
+     "q": 1,
+     "col": "CC"
+    },
+    {
+     "e": 1566130987,
+     "titulo": "ENTRE LINHAS 1,5 POLEGADAS - COMBATE A INCENDIOS 1 UNIDADE",
+     "n": "Entre linhas 1,5\"",
+     "d": "Combate a incêndio",
+     "q": 1,
+     "col": "CF"
+    },
+    {
+     "e": 204213040,
+     "titulo": "CHAVE DE HIDRANTE 3 UNIDADE",
+     "n": "Chave de hidrante",
+     "d": "",
+     "q": 3,
+     "col": "CG"
+    },
+    {
+     "e": 43626462,
+     "titulo": "MACHADO LENHADOR 1 UNIDADE",
+     "n": "Machado lenhador",
+     "d": "",
+     "q": 1,
+     "col": "CH"
+    },
+    {
+     "e": 1007024583,
+     "titulo": "PÁ DE METAL 4 UNIDADES",
+     "n": "Pá de metal",
+     "d": "",
+     "q": 4,
+     "col": "CJ"
+    },
+    {
+     "e": 2037809427,
+     "titulo": "PROTETOR DE MANGUEIRA DE FERRO 1 UNIDADE",
+     "n": "Protetor de mangueira de ferro",
+     "d": "",
+     "q": 1,
+     "col": "CK"
+    },
+    {
+     "e": 2041490978,
+     "titulo": "MOCHILA COSTAL RESGATÉCNICA 2 UNIDADES",
+     "n": "Mochila costal Resgatécnica",
+     "d": "",
+     "q": 2,
+     "col": "CL"
+    },
+    {
+     "e": 1838378826,
+     "titulo": "ADUCHADOR DE METAL PARA MANGUEIRA 1 UNIDADE",
+     "n": "Aduchador de metal para mangueira",
+     "d": "",
+     "q": 1,
+     "col": "CM"
+    },
+    {
+     "e": 764536983,
+     "titulo": "CHAVE T - HIDRANTE - COMBATE A INCENDIO 2 UNIDADE",
+     "n": "Chave T de hidrante",
+     "d": "",
+     "q": 2,
+     "col": "CN"
+    },
+    {
+     "e": 1654734258,
+     "titulo": "LÍQUIDO GERADOR DE ESPUMA AFFF 3% - 6% HC-AR - TIPO 5 - 20L 2 UNIDADES",
+     "n": "Líquido gerador de espuma AFFF 20 L",
+     "d": "3% - 6% HC-AR, tipo 5",
+     "q": 2,
+     "col": "CO"
+    },
+    {
+     "e": 1904795184,
+     "titulo": "FOICE 1 UNIDADE",
+     "n": "Foice",
+     "d": "",
+     "q": 1,
+     "col": "CP"
+    },
+    {
+     "e": 168614231,
+     "titulo": "LUVA DE HIDRANTE 5 UNIDADES",
+     "n": "Luva de hidrante",
+     "d": "",
+     "q": 5,
+     "col": "CQ"
+    },
+    {
+     "e": 1922239026,
+     "titulo": "LANÇADOR PROPULSOR DE ESPUMA 1 UNIDADE",
+     "n": "Lançador propulsor de espuma",
+     "d": "",
+     "q": 1,
+     "col": "CR"
+    },
+    {
+     "e": 161570389,
+     "titulo": "ABAFADOR DE CHAMAS PARA INCÊNDIO FLORESTAL 2 UNIDADES",
+     "n": "Abafador de chamas",
+     "d": "Incêndio florestal",
+     "q": 2,
+     "col": "CS"
+    },
+    {
+     "e": 59879012,
+     "titulo": "MACHADINHA 1 UNIDADE",
+     "n": "Machadinha",
+     "d": "",
+     "q": 1,
+     "col": "CT"
+    },
+    {
+     "e": 865017640,
+     "titulo": "CHAVE DE MANGOTE 2 UNIDADES",
+     "n": "Chave de mangote",
+     "d": "",
+     "q": 2,
+     "col": "CU"
+    },
+    {
+     "e": 1818992541,
+     "titulo": "MARRETA GRANDE 1 UNIDADE",
+     "n": "Marreta grande",
+     "d": "",
+     "q": 1,
+     "col": "CV"
+    }
+   ],
+   "col": "CX"
+  },
+  {
+   "t": "Lado Esquerdo Traseiro",
+   "titulo": "Lado Esquerdo Traseiro",
+   "e": 346446111,
+   "itens": [
+    {
+     "e": 378984645,
+     "titulo": "MANGUEIRA DE INCENDIO TIPO III 15M 2,5'' - 2 UNIDADES",
+     "n": "Mangueira de incêndio 2,5\"",
+     "d": "Tipo III, 15 m",
+     "q": 2,
+     "col": "CY"
+    },
+    {
+     "e": 1664216618,
+     "titulo": "MANGUEIRA DE INCENDIO TIPO III 15M 1,5'' 4 UNIDADES",
+     "n": "Mangueira de incêndio 1,5\"",
+     "d": "Tipo III, 15 m",
+     "q": 4,
+     "col": "CZ"
+    },
+    {
+     "e": 2103032668,
+     "titulo": "CHAVE DE MANGUEIRA 1 UNIDADE",
+     "n": "Chave de mangueira",
+     "d": "",
+     "q": 1,
+     "col": "DA"
+    },
+    {
+     "e": 612935639,
+     "titulo": "ADAPTADOR 2,5'' ROSCA INTERNA STORZ 1 UNIDADE",
+     "n": "Adaptador 2,5\" rosca interna Storz",
+     "d": "",
+     "q": 1,
+     "col": "DB"
+    },
+    {
+     "e": 1045391528,
+     "titulo": "DERIVANTE DE 2 SAIDAS - 1 UNIDADE",
+     "n": "Derivante de 2 saídas",
+     "d": "",
+     "q": 1,
+     "col": "DC"
+    },
+    {
+     "e": 719496180,
+     "titulo": "ESGUICHO PISTOLA 1,5\" - COMBATE A INCENDIOS 2 UNIDADES",
+     "n": "Esguicho pistola 1,5\"",
+     "d": "",
+     "q": 2,
+     "col": "DD"
+    },
+    {
+     "e": 836948835,
+     "titulo": "REDUTOR 1,5'' - 2,5'' STORZ 1 UNIDADE",
+     "n": "Redutor 1,5\" - 2,5\" Storz",
+     "d": "",
+     "q": 1,
+     "col": "DE"
+    }
+   ],
+   "col": "DF"
+  },
+  {
+   "t": "Itens de trânsito da VTR",
+   "titulo": "Itens de Transito da VTR",
+   "e": 1193471842,
+   "itens": [
+    {
+     "e": 113691929,
+     "titulo": "EXTINTOR DE PO ABC 1 UNIDADE",
+     "n": "Extintor de pó ABC",
+     "d": "",
+     "q": 1,
+     "col": "DG"
+    },
+    {
+     "e": 1021515419,
+     "titulo": "MACACO HIDRAULICO 1 UNIDADE",
+     "n": "Macaco hidráulico",
+     "d": "",
+     "q": 1,
+     "col": "DH"
+    },
+    {
+     "e": 1835118569,
+     "titulo": "CHAVE DE RODAS 1 UNIDADE",
+     "n": "Chave de rodas",
+     "d": "",
+     "q": 1,
+     "col": "DI"
+    },
+    {
+     "e": 392832918,
+     "titulo": "TRIANGULO SINALIZADOR 1 UNIDADE",
+     "n": "Triângulo sinalizador",
+     "d": "",
+     "q": 1,
+     "col": "DJ"
+    }
+   ],
+   "col": "DK"
+  },
+  {
+   "t": "Caixa da câmera térmica",
+   "titulo": "Caixa da Câmera Térmica",
+   "e": 732465867,
+   "itens": [
+    {
+     "e": 50509913,
+     "titulo": "APARELHO DE MEDIÇÃO E ORIENTAÇÃO / CAMERA IMAGEM TERMICA - 1 UNIDADE",
+     "n": "Câmera de imagem térmica",
+     "d": "Aparelho de medição e orientação",
+     "q": 1,
+     "col": "DU"
+    },
+    {
+     "e": 537268784,
+     "titulo": "BATERIA LP-E8 CÂMERA - 2 UNIDADES",
+     "n": "Bateria LP-E8 da câmera",
+     "d": "",
+     "q": 2,
+     "col": "DV"
+    },
+    {
+     "e": 1962308978,
+     "titulo": "ADAPTADORES DE TOMADA - 4 UNIDADES",
+     "n": "Adaptador de tomada",
+     "d": "",
+     "q": 4,
+     "col": "DW"
+    },
+    {
+     "e": 261014662,
+     "titulo": "CARREGADOR DA CÂMERA - 1 UNIDADE",
+     "n": "Carregador da câmera",
+     "d": "",
+     "q": 1,
+     "col": "DX"
+    },
+    {
+     "e": 1346407532,
+     "titulo": "CABO USB - 1 UNIDADE",
+     "n": "Cabo USB",
+     "d": "",
+     "q": 1,
+     "col": "DZ"
+    },
+    {
+     "e": 1020775107,
+     "titulo": "MOSQUETÃO - 1 UNIDADE",
+     "n": "Mosquetão",
+     "d": "",
+     "q": 1,
+     "col": "EA"
+    },
+    {
+     "e": 2054781858,
+     "titulo": "CHAVE PARA BATERIA - 1 UNIDADE",
+     "n": "Chave para bateria",
+     "d": "",
+     "q": 1,
+     "col": "EB"
+    }
+   ],
+   "col": "DY"
+  }
+ ]
+}

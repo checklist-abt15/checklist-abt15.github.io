@@ -1,0 +1,21 @@
+name: Conferir Forms
+on:
+  schedule: # 3h10, 4h10, 5h10 e 6h10 em Maceió
+    - cron: '10 6,7,8,9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: conferir-forms
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ler-forms.py
+      - run: |
+          git config user.name 'Checklist ABT-15'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add lista.json
+          git commit -m 'Lista conferida com o Forms'
+          git push
