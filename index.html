@@ -88,6 +88,7 @@ textarea{resize:vertical;display:block}
 <main class="wrap">
 <div class="aviso" id="lista" role="status"></div>
 <div class="aviso" id="rascunho"></div>
+<div class="aviso" id="relato"></div>
 <section><h2>Quem está conferindo</h2><div class="lista campos">
 <label>Nome de guerra<input id="nome" autocomplete="nickname"></label>
 <label>Matrícula<input id="matricula" inputmode="numeric" autocomplete="off"></label>
@@ -243,6 +244,24 @@ function salvar(){store.set('abt15-rascunho',{r,data:$('data').value,div:$('dive
 function ir(n){n.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
 $('prox').onclick=()=>{const i=itens.find(i=>!completo(i));if(i){if(r[i.e])i.$.classList.add('falta');ir(i.$)}};
 
+/* ---------- relatório de erro (só neste aparelho, sem nome, matrícula nem e-mail) ---------- */
+let log=store.get('abt15-log');
+const msg=e=>String(e&&(e.message||e.name)||e).slice(0,200);
+function passo(x){if(!log)return;log.passos.push(((Date.now()-log.t0)/1000).toFixed(1)+'s '+x);if(log.passos.length>60)log.passos.splice(30,1);store.set('abt15-log',log)}
+function abreLog(p){const q=new URLSearchParams(p);['emailAddress','entry.1955120710','entry.1800519426'].forEach(k=>q.set(k,q.get(k)?'(preenchido)':'(vazio)'));
+  log={t0:Date.now(),em:new Date().toString(),nav:navigator.userAgent,lista:lista?lista.lidoEm:'cópia de '+D.em,problema:lista&&lista.problema||'',itens:itens.length,passos:[],envio:q.toString()};
+  passo('início, internet: '+(navigator.onLine?'sim':'não'))}
+function relatorio(){return ['RELATÓRIO CHECKLIST ABT-15','Quando: '+log.em,'Navegador: '+log.nav,'Lista do Forms: '+log.lista+', '+log.itens+' itens'+(log.problema?'. '+log.problema:''),'Etapas:',...log.passos.map(x=>'- '+x),'Enviado: '+log.envio].join('\n')}
+function botaoRelato(){
+  const d=el('div'),b=el('button','leve','Copiar relatório do erro');b.type='button';d.append(b);
+  b.onclick=async()=>{const x=relatorio();
+    try{await navigator.clipboard.writeText(x);b.textContent='Relatório copiado'}
+    catch(e){let a=d.querySelector('textarea');if(!a){a=el('textarea');a.rows=6;a.readOnly=true;a.setAttribute('aria-label','Relatório do erro');d.append(a)}a.value=x;a.focus();a.select();b.textContent='Copie o texto abaixo'}};
+  return d;
+}
+addEventListener('error',e=>passo('erro na página: '+msg(e.message)+' linha '+e.lineno));
+addEventListener('unhandledrejection',e=>passo('erro na página: '+msg(e.reason)));
+
 /* ---------- envio (mesmo formulário do Google) ---------- */
 const ids=['nome','matricula','email','data'];
 function corpo(){
@@ -276,20 +295,22 @@ function valida(){
 const espera=ms=>new Promise(o=>setTimeout(o,ms));
 async function confirmar(base,nome,vezes){
   for(let k=0;k<vezes;k++){await espera(2500);
-    try{const h=await buscar(),n=h.find(l=>l.ts>base&&norm(l.nome)===norm(nome));if(n){hist=h;aoVivo=true;return n}}catch(e){}}
+    try{const h=await buscar(),n=h.find(l=>l.ts>base&&norm(l.nome)===norm(nome));if(n){hist=h;aoVivo=true;return n}
+      passo('planilha lida: última linha '+h[0].ts+', '+h.filter(l=>l.ts>base).length+' nova(s) com outro nome')}catch(e){passo('planilha não lida: '+msg(e))}}
   return null;
 }
-function sucesso(n){r={};$('diversas').value='';store.set('abt15-rascunho',null);itens.forEach(pintaItem);pintaHist();placar();
+function sucesso(n){log=null;store.set('abt15-log',null);$('relato').replaceChildren();r={};$('diversas').value='';store.set('abt15-rascunho',null);itens.forEach(pintaItem);pintaHist();placar();
   diz('Checklist registrado na planilha em '+br(n.ts)+' às '+n.ts.slice(11,16)+'.','bom')}
 $('enviar').onclick=async()=>{
   if(enviando||!valida())return;
   enviando=true;const b=$('enviar');b.disabled=true;b.textContent='Enviando…';diz('Enviando ao formulário e conferindo na planilha…');
   const nome=$('nome').value,p=corpo();
+  abreLog(p);$('relato').replaceChildren();
   try{
-    try{await atualizar()}catch(e){}
+    try{await atualizar();passo('planilha lida antes do envio: última linha '+hist[0].ts)}catch(e){passo('planilha não lida antes do envio: '+msg(e))}
     const base=hist[0].ts;
-    try{await fetch(FORM,{method:'POST',mode:'no-cors',body:p})}
-    catch(e){diz('Não foi enviado: sem conexão. Suas respostas continuam salvas neste aparelho; tente de novo quando tiver sinal.','ruim');return}
+    try{await fetch(FORM,{method:'POST',mode:'no-cors',body:p});passo('o Google respondeu ao envio (resposta oculta pelo navegador)')}
+    catch(e){passo('o envio não saiu: '+msg(e)+', internet: '+(navigator.onLine?'sim':'não'));diz('Não foi enviado: sem conexão. Suas respostas continuam salvas neste aparelho; tente de novo quando tiver sinal.','ruim');$('status').append(botaoRelato());return}
     const n=await confirmar(base,nome,8);
     if(n)return sucesso(n);
     diz('O envio saiu, mas ainda não apareceu na planilha. Confira antes de reenviar, para não duplicar. Suas respostas continuam salvas. ','ruim');
@@ -297,7 +318,7 @@ $('enviar').onclick=async()=>{
     v.onclick=async()=>{v.disabled=true;v.textContent='Conferindo…';const n=await confirmar(base,nome,2);if(n)sucesso(n);else{v.disabled=false;v.textContent='Conferir de novo'}};
     const a=el('a',0,'Abrir planilha');a.href=PLAN+'edit';a.target='_blank';a.rel='noopener';const d=el('p');d.append(v,' ',a);
     const b2=el('p',0,'Se não estiver na planilha, '),f=el('a',0,'abra o Forms original já preenchido');f.href=linkForms(p);f.target='_blank';f.rel='noopener';b2.append(f,' e envie por lá.');
-    $('status').append(d,b2);
+    $('status').append(d,b2,botaoRelato());
   }finally{enviando=false;b.disabled=false;b.textContent='Enviar checklist'}
 };
 function limpa(){r={};$('diversas').value='';$('data').value=hoje();store.set('abt15-rascunho',null);itens.forEach(i=>{i.$.classList.remove('falta');pintaItem(i)});placar();diz('');$('rascunho').replaceChildren()}
@@ -317,6 +338,7 @@ ids.forEach(k=>$(k).addEventListener('input',()=>{$(k).parentNode.classList.remo
 $('diversas').oninput=salvar;
 pintaHist();itens.forEach(pintaItem);placar();
 atualizar().then(()=>itens.forEach(i=>{if(!i.$det.contains(document.activeElement))pintaItem(i)})).catch(()=>{});
+if(log&&Date.now()-log.t0<7*864e5)$('relato').append(el('p',0,'O envio de '+new Date(log.t0).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' não foi confirmado. Veja na planilha se ele entrou antes de enviar de novo.'),botaoRelato());
 pintaLista();
 const aberta=hoje();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!enviando&&hoje()!==aberta)location.reload()});
