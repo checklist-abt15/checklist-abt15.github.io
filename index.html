@@ -135,6 +135,8 @@ input::-webkit-date-and-time-value{text-align:left}
 <label>Data do serviço<input id="sData" type="date" required></label>
 <div><label for="sSacos">Sacos</label><div class="passo"><button type="button" id="sMenos" aria-label="Um saco a menos">−</button><input id="sSacos" type="number" inputmode="numeric" min="1" max="99" required><button type="button" id="sMais" aria-label="Um saco a mais">+</button></div></div>
 <div class="largo"><div class="rot">Guarnição desse dia</div><div class="dia" id="sGu" aria-live="polite"></div></div>
+<label class="largo">Comandante nesse dia<input id="sCmt" maxlength="40" autocapitalize="words" autocomplete="off" required></label>
+<p class="dica largo">Em caso de permuta, escreva o nome de quem comandou. A coleta conta para a guarnição do dia.</p>
 <p class="dica largo">Use o dia em que o serviço começou, mesmo que a coleta tenha sido na madrugada seguinte.</p>
 <button class="enviar largo" id="sEnviar">Registrar coleta</button></form>
 <div class="aviso" id="sStatus" role="status" aria-live="polite"></div></section>
@@ -365,7 +367,7 @@ function limpa(){r={};$('diversas').value='';$('data').value=hoje();store.set('a
 $('limpar').onclick=()=>{if(confirm('Apagar todas as respostas deste checklist?')){limpa();scrollTo(0,0)}};
 
 /* ---------- pó de serra ---------- */
-const GU={alfa:{l:'α',n:'Alfa',c:'Sgt Ubirajara'},beta:{l:'β',n:'Beta',c:'Sgt Alexandre'},gama:{l:'γ',n:'Gama',c:'Sgt Christian'},delta:{l:'δ',n:'Delta',c:'Sgt Edson Souza'}};
+const GU={alfa:{l:'α',n:'Alfa',c:'Sgt Ubirajara'},beta:{l:'β',n:'Beta',c:'Sgt Alexandre'},gama:{l:'γ',n:'Gama',c:'Sgt Christian/Sgt Roland'},delta:{l:'δ',n:'Delta',c:'Sgt Edson Souza'}};
 /* escala 24x72: ciclo de 4 dias contado a partir de 23/12/2026, serviço da Gama */
 const CICLO=['gama','delta','alfa','beta'],diaN=iso=>Date.parse(iso+'T00:00:00Z')/864e5;
 const guDia=iso=>CICLO[(((diaN(iso)-diaN('2026-12-23'))%4)+4)%4];
@@ -381,10 +383,10 @@ function lerSerra(){return new Promise((ok,no)=>{
     const v=c=>c&&c.v!=null?String(c.v).trim():'',z=n=>String(n).padStart(2,'0');
     ok(j.table.rows.map(({c})=>{
       const b=v(c[1]),m=b.match(/^Date\((\d+),(\d+),(\d+)/),n=b.match(/^(\d\d?)\/(\d\d?)\/(\d{4})/);
-      return {d:m?m[1]+'-'+z(+m[2]+1)+'-'+z(m[3]):n?n[3]+'-'+z(n[2])+'-'+z(n[1]):'',s:+v(c[2]),g:Object.keys(GU).find(g=>GU[g].n.toLowerCase()===v(c[3]).toLowerCase())};
+      return {d:m?m[1]+'-'+z(+m[2]+1)+'-'+z(m[3]):n?n[3]+'-'+z(n[2])+'-'+z(n[1]):'',s:+v(c[2]),g:Object.keys(GU).find(g=>GU[g].n.toLowerCase()===v(c[3]).toLowerCase()),c:v(c[4])};
     }).filter(x=>x.d&&x.g&&Number.isInteger(x.s)&&x.s>0&&x.s<100))}catch(e){no(e)}};
   s.onerror=()=>{fim();no(new Error('rede'))};
-  s.src=SPLAN+'gviz/tq?gid=2048788898&headers=1&tqx=responseHandler:'+cb+';reqId:'+Date.now()+'&tq='+encodeURIComponent('select A,B,C,D where A is not null');
+  s.src=SPLAN+'gviz/tq?gid=2048788898&headers=1&tqx=responseHandler:'+cb+';reqId:'+Date.now()+'&tq='+encodeURIComponent('select A,B,C,D,E where A is not null');
   document.head.append(s)})}
 async function atualizaSerra(){
   try{coletas=await lerSerra();store.set('abt15-serra',coletas);$('sLeitura').textContent=''}
@@ -394,12 +396,12 @@ function linhaGu(g,sub){const G=GU[g],s=el('span','g '+g,G.l),d=el('div');s.setA
 function pintaSerra(){
   if(!coletas){$('placarG').replaceChildren(el('div','gu',$('sLeitura').textContent?'Contagem indisponível':'Carregando…'));$('hSerra').replaceChildren(el('div','gu','—'));return}
   const q=Object.keys(GU).map(g=>{const c=coletas.filter(x=>x.g===g);return {g,n:c.length,s:c.reduce((a,x)=>a+x.s,0)}}),min=Math.min(...q.map(x=>x.n));
-  $('placarG').replaceChildren(...q.map(x=>{const li=el('div','gu'),n=el('div','n');n.append(el('b','cond',x.n),x.n===1?'coleta':'coletas');li.append(...linhaGu(x.g,GU[x.g].c+(x.s?', '+pl(x.s,'saco','sacos'):'')),n);return li}));
+  $('placarG').replaceChildren(...q.map(x=>{const li=el('div','gu'),n=el('div','n');n.append(el('b','cond',x.n),x.n===1?'coleta':'coletas');li.append(...linhaGu(x.g,GU[x.g].c+(x.s?', '+pl(x.s,'saco','sacos').replace(' ','\u00a0'):'')),n);return li}));
   const m=q.filter(x=>x.n===min).map(x=>GU[x.g].n);
   $('menos').textContent=m.length===4?'Todas as guarnições estão empatadas.':'Com menos coletas: '+(m.length>1?m.slice(0,-1).join(', ')+' e ':'')+m[m.length-1]+'.';
   const h=[...coletas].sort((a,b)=>b.d.localeCompare(a.d));
   $('sTotal').textContent=pl(h.length,'coleta','coletas');
-  $('hSerra').replaceChildren(...h.map(x=>{const li=el('div','gu'),[s,d]=linhaGu(x.g,GU[x.g].n+', '+GU[x.g].c),n=el('div','n');d.firstChild.textContent=br(x.d);n.append(el('b','cond',x.s),x.s===1?'saco':'sacos');li.append(s,d,n);return li}));
+  $('hSerra').replaceChildren(...h.map(x=>{const li=el('div','gu'),[s,d]=linhaGu(x.g,GU[x.g].n+(x.c?', '+x.c:'')),n=el('div','n');d.firstChild.textContent=br(x.d);n.append(el('b','cond',x.s),x.s===1?'saco':'sacos');li.append(s,d,n);return li}));
 }
 function pintaDia(){const v=$('sData').value;$('sGu').replaceChildren(...(v?linhaGu(guDia(v)):['Escolha a data']));$('sData').parentNode.classList.remove('erro');avisaDia()}
 function avisaDia(){const v=$('sData').value,j=v&&coletas?coletas.filter(x=>x.d===v):[];
@@ -407,23 +409,24 @@ function avisaDia(){const v=$('sData').value,j=v&&coletas?coletas.filter(x=>x.d=
 function sDiz(t,c){$('sStatus').className='aviso '+(c||'');$('sStatus').textContent=t}
 function soma(k){const i=$('sSacos');i.value=Math.min(99,Math.max(1,(parseInt(i.value)||0)+k));i.closest('.passo').parentNode.classList.remove('erro')}
 $('sMais').onclick=()=>soma(1);$('sMenos').onclick=()=>soma(-1);$('sSacos').oninput=()=>$('sSacos').closest('.passo').parentNode.classList.remove('erro');
+$('sCmt').oninput=()=>$('sCmt').parentNode.classList.remove('erro');
 $('sData').onchange=$('sData').oninput=pintaDia;
 $('fSerra').onsubmit=async e=>{e.preventDefault();if(sEnviando)return;
-  const d=$('sData'),s=$('sSacos'),okD=!!d.value&&d.value<=hoje(),okS=s.value!==''&&s.checkValidity();
-  d.parentNode.classList.toggle('erro',!okD);s.closest('.passo').parentNode.classList.toggle('erro',!okS);
-  if(!okD||!okS){sDiz('Antes de registrar: '+[!d.value?'escolha a data':!okD&&'a data não pode ser no futuro',!okS&&'informe de 1 a 99 sacos'].filter(Boolean).join('; ')+'.','ruim');(okD?s:d).focus();return}
-  const n={d:d.value,s:+s.value,g:guDia(d.value)},b=$('sEnviar'),[a,m,dia]=n.d.split('-');
-  const iguais=l=>l.filter(x=>x.d===n.d&&x.s===n.s&&x.g===n.g).length;
-  const pronto=l=>{coletas=l;store.set('abt15-serra',l);$('sLeitura').textContent='';s.value='';pintaSerra();sDiz('Registrado: '+br(n.d)+', '+pl(n.s,'saco','sacos')+', guarnição '+GU[n.g].n+'.','bom')};
+  const d=$('sData'),s=$('sSacos'),c=$('sCmt'),cmt=c.value.trim().replace(/\s+/g,' '),okC=!!cmt,okD=!!d.value&&d.value<=hoje(),okS=s.value!==''&&s.checkValidity();
+  d.parentNode.classList.toggle('erro',!okD);s.closest('.passo').parentNode.classList.toggle('erro',!okS);c.parentNode.classList.toggle('erro',!okC);
+  if(!okD||!okS||!okC){sDiz('Antes de registrar: '+[!d.value?'escolha a data':!okD&&'a data não pode ser no futuro',!okS&&'informe de 1 a 99 sacos',!okC&&'escreva o nome do comandante'].filter(Boolean).join('; ')+'.','ruim');(!okD?d:!okS?s:c).focus();return}
+  const n={d:d.value,s:+s.value,g:guDia(d.value),c:cmt},b=$('sEnviar'),[a,m,dia]=n.d.split('-');
+  const iguais=l=>l.filter(x=>x.d===n.d&&x.s===n.s&&x.g===n.g&&x.c===n.c).length;
+  const pronto=l=>{coletas=l;store.set('abt15-serra',l);$('sLeitura').textContent='';s.value=c.value='';pintaSerra();sDiz('Registrado: '+br(n.d)+', '+pl(n.s,'saco','sacos')+', guarnição '+GU[n.g].n+', '+n.c+'.','bom')};
   sEnviando=true;b.disabled=true;b.textContent='Registrando…';sDiz('Enviando e conferindo na planilha…');
   try{
     let base;try{base=iguais(await lerSerra())}catch(x){sDiz('Não foi enviado: não consegui abrir os registros. Tente de novo quando tiver sinal.','ruim');return}
-    const p=new URLSearchParams({'entry.1267028414_year':a,'entry.1267028414_month':+m,'entry.1267028414_day':+dia,'entry.95831110':n.s,'entry.1703625046':GU[n.g].n,fvv:'1',pageHistory:'0',submissionTimestamp:'-1'});
+    const p=new URLSearchParams({'entry.1267028414_year':a,'entry.1267028414_month':+m,'entry.1267028414_day':+dia,'entry.95831110':n.s,'entry.1703625046':GU[n.g].n,'entry.796096982':n.c,fvv:'1',pageHistory:'0',submissionTimestamp:'-1'});
     try{await fetch(SFORM,{method:'POST',mode:'no-cors',body:p})}catch(x){sDiz('Não foi enviado: sem conexão. Tente de novo quando tiver sinal.','ruim');return}
     const ver=async v=>{for(let k=0;k<v;k++){await espera(2000);try{const l=await lerSerra();if(iguais(l)>base){pronto(l);return true}}catch(x){}}return false};
     if(await ver(8))return;
     sDiz('O envio saiu, mas ainda não apareceu na planilha. Confira antes de registrar de novo, para não duplicar. ','ruim');
-    const c=el('button','leve','Conferir de novo');c.type='button';c.onclick=async()=>{c.disabled=true;c.textContent='Conferindo…';if(!await ver(2)){c.disabled=false;c.textContent='Conferir de novo'}};$('sStatus').append(c);
+    const r=el('button','leve','Conferir de novo');r.type='button';r.onclick=async()=>{r.disabled=true;r.textContent='Conferindo…';if(!await ver(2)){r.disabled=false;r.textContent='Conferir de novo'}};$('sStatus').append(r);
   }finally{sEnviando=false;b.disabled=false;b.textContent='Registrar coleta'}};
 function aba(k){const s=k==='serra';
   $('abaSerra').setAttribute('aria-selected',s);$('abaCheck').setAttribute('aria-selected',!s);
