@@ -1,7 +1,28 @@
 {
- "lidoEm": "2026-12-28T09:59:51-03:00",
+ "lidoEm": "2026-12-28T19:39:01-03:00",
  "problema": null,
- "mudancas": [],
+ "mudancas": [
+  {
+   "em": "2026-12-28",
+   "txt": "Item novo em Bolsa de APH: OXÍMETRO (1)"
+  },
+  {
+   "em": "2026-12-28",
+   "txt": "Par de luvas de borracha para alta tensão: de 1 para 2"
+  },
+  {
+   "em": "2026-12-28",
+   "txt": "Item novo em Compartimento Superior: PÁS DE METAL (2)"
+  },
+  {
+   "em": "2026-12-28",
+   "txt": "Pá de metal: de 4 para 2"
+  },
+  {
+   "em": "2026-12-28",
+   "txt": "Abafador de chamas: de 2 para 3"
+  }
+ ],
  "paginas": 15,
  "eDiv": 1390389007,
  "colDiv": "DL",
@@ -23,7 +44,7 @@
   "W": "CILINDRO PARA EPRA MSA 6,8L - 2 UNIDADES",
   "X": "MASCARAS PARA EPRA - 5 UNIDADES",
   "AC": "BINOCULOS LE 2052 1 UNIDADE",
-  "AD": "PAR DE LUVA DE BORRACHA PARA ALTA TENSÃO 1 UNIDADE",
+  "AD": "PAR DE LUVA DE BORRACHA PARA ALTA TENSÃO 2 UNIDADE",
   "AE": "PROTETOR AURICULAR 3 UNIDADES",
   "AF": "LANTERNA EM LED RECARREGAVEL 2 UNIDADES",
   "AG": "Alterações",
@@ -70,7 +91,7 @@
   "CF": "ENTRE LINHAS 1,5 POLEGADAS - COMBATE A INCENDIOS 1 UNIDADE",
   "CG": "CHAVE DE HIDRANTE 3 UNIDADE",
   "CH": "MACHADO LENHADOR 1 UNIDADE",
-  "CJ": "PÁ DE METAL 4 UNIDADES",
+  "CJ": "PÁ DE METAL 2 UNIDADES",
   "CK": "PROTETOR DE MANGUEIRA DE FERRO 1 UNIDADE",
   "CL": "MOCHILA COSTAL RESGATÉCNICA 2 UNIDADES",
   "CM": "ADUCHADOR DE METAL PARA MANGUEIRA 1 UNIDADE",
@@ -79,7 +100,7 @@
   "CP": "FOICE 1 UNIDADE",
   "CQ": "LUVA DE HIDRANTE 5 UNIDADES",
   "CR": "LANÇADOR PROPULSOR DE ESPUMA 1 UNIDADE",
-  "CS": "ABAFADOR DE CHAMAS PARA INCÊNDIO FLORESTAL 2 UNIDADES",
+  "CS": "ABAFADOR DE CHAMAS PARA INCÊNDIO FLORESTAL 3 UNIDADES",
   "CT": "MACHADINHA 1 UNIDADE",
   "CU": "CHAVE DE MANGOTE 2 UNIDADES",
   "CV": "MARRETA GRANDE 1 UNIDADE",
@@ -112,7 +133,9 @@
   "DZ": "CABO USB - 1 UNIDADE",
   "EA": "MOSQUETÃO - 1 UNIDADE",
   "EB": "CHAVE PARA BATERIA - 1 UNIDADE",
-  "EC": "TORNIQUETE 1 UNIDADES"
+  "EC": "TORNIQUETE 1 UNIDADES",
+  "ED": "OXÍMETRO 1 UNIDADES",
+  "EE": "PÁS DE METAL 2 UNIDADES"
  },
  "secoes": [
   {
@@ -175,6 +198,14 @@
      "d": "",
      "q": 1,
      "col": "EC"
+    },
+    {
+     "e": 1441058892,
+     "titulo": "OXÍMETRO 1 UNIDADES",
+     "n": "OXÍMETRO",
+     "d": "",
+     "q": 1,
+     "col": "ED"
     }
    ],
    "col": "L"
@@ -266,10 +297,10 @@
     },
     {
      "e": 788699661,
-     "titulo": "PAR DE LUVA DE BORRACHA PARA ALTA TENSÃO 1 UNIDADE",
+     "titulo": "PAR DE LUVA DE BORRACHA PARA ALTA TENSÃO 2 UNIDADE",
      "n": "Par de luvas de borracha para alta tensão",
      "d": "",
-     "q": 1,
+     "q": 2,
      "col": "AD"
     },
     {
@@ -463,6 +494,14 @@
      "d": "",
      "q": 1,
      "col": "DS"
+    },
+    {
+     "e": 821128525,
+     "titulo": "PÁS DE METAL 2 UNIDADES",
+     "n": "PÁS DE METAL",
+     "d": "",
+     "q": 2,
+     "col": "EE"
     }
    ],
    "col": "BC"
@@ -690,10 +729,10 @@
     },
     {
      "e": 1007024583,
-     "titulo": "PÁ DE METAL 4 UNIDADES",
+     "titulo": "PÁ DE METAL 2 UNIDADES",
      "n": "Pá de metal",
      "d": "",
-     "q": 4,
+     "q": 2,
      "col": "CJ"
     },
     {
@@ -762,10 +801,10 @@
     },
     {
      "e": 161570389,
-     "titulo": "ABAFADOR DE CHAMAS PARA INCÊNDIO FLORESTAL 2 UNIDADES",
+     "titulo": "ABAFADOR DE CHAMAS PARA INCÊNDIO FLORESTAL 3 UNIDADES",
      "n": "Abafador de chamas",
      "d": "Incêndio florestal",
-     "q": 2,
+     "q": 3,
      "col": "CS"
     },
     {
